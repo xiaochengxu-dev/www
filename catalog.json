@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-02T13:30:00Z",
+  "apps": [
+    {
+      "slug": "markdown-editor",
+      "name": "墨匣 XNote",
+      "tagline": "本地优先的 Markdown 编辑器",
+      "description": "不需要登录的本地 Markdown 编辑器：即时渲染、文档库、离线可写。装进 XShell 后可直接读写本机目录，没装壳时退回浏览器存储。",
+      "url": "https://markdown-editor.xiaochengxu.dev/",
+      "manifest": "https://markdown-editor.xiaochengxu.dev/manifest.webmanifest",
+      "icon": "./assets/icons/markdown-editor.png",
+      "minShellVersion": "0.2",
+      "permissions": ["fs.dir.external", "window.frameless", "clipboard", "notify"],
+      "categories": ["写作", "本地"],
+      "tags": ["Markdown", "离线", "本地优先"],
+      "data": "文档保存在本机：装壳后写入 XShell 数据目录；云同步只连你配置的 WebDAV/COS。",
+      "repo": "https://github.com/xiaochengxu-dev/markdown-editor"
+    },
+    {
+      "slug": "music-player",
+      "name": "音匣 XPlayer",
+      "tagline": "本地音乐播放器，桌面歌词与迷你播放器",
+      "description": "直读音乐文件夹，离线也能听；桌面歌词、迷你播放器、全局快捷键随叫随到。在线音源通过壳的网络出口或本机插件服务获取。",
+      "url": "https://music-player.xiaochengxu.dev/",
+      "manifest": "https://music-player.xiaochengxu.dev/manifest.webmanifest",
+      "icon": "./assets/icons/music-player.png",
+      "minShellVersion": "0.2",
+      "permissions": ["fs.dir.external", "win.overlay", "window.frameless", "hotkey.global", "notify", "clipboard", "net.fetch", "net.download", "svc.local"],
+      "categories": ["音乐", "本地"],
+      "tags": ["音乐", "歌词", "桌面歌词"],
+      "data": "曲库与歌单存在本机；音乐文件不离开设备，在线音源只取播放地址。",
+      "repo": "https://github.com/xiaochengxu-dev/music-player"
+    },
+    {
+      "slug": "netdisk",
+      "name": "云匣 XDrive",
+      "tagline": "像资源管理器一样的网盘",
+      "description": "浏览、上传、预览、打包下载；支持本地磁盘、SeaweedFS、腾讯云 COS。分享页只读、可加密、可撤销。",
+      "url": "https://netdisk.xiaochengxu.dev/",
+      "manifest": "https://netdisk.xiaochengxu.dev/manifest.webmanifest",
+      "icon": "./assets/icons/netdisk.png",
+      "minShellVersion": "0.3",
+      "permissions": ["net.download", "fs.dir.request"],
+      "categories": ["文件", "工具"],
+      "tags": ["网盘", "COS", "分享"],
+      "data": "文件存在你配置的存储后端；分享链接由服务端生成，可设密码与有效期。",
+      "repo": "https://github.com/xiaochengxu-dev/netdisk"
+    },
+    {
+      "slug": "ui",
+      "name": "XUI 设计系统",
+      "tagline": "零依赖、零构建的高密度界面系统",
+      "description": "明暗双主题、多套皮肤、三档密度与动效，覆盖桌面 IDE / NLE / IM / 网盘等样板。展厅本身就是它的最佳示例。",
+      "url": "https://ui.xiaochengxu.dev/",
+      "manifest": "https://ui.xiaochengxu.dev/manifest.webmanifest",
+      "icon": "./assets/icons/ui.png",
+      "minShellVersion": "0.0",
+      "permissions": [],
+      "categories": ["设计", "开发"],
+      "tags": ["设计系统", "组件", "主题"],
+      "data": "无账号、无后端；主题与语言偏好存在浏览器本地。",
+      "repo": "https://github.com/xiaochengxu-dev/ui"
+    }
+  ]
+}

@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>小程 · 应用中心 — 把应用装进桌面</title>
+<meta name="description" content="小程应用中心：为 XShell 精选的远程 PWA。墨匣 XNote、音匣 XPlayer、云匣 XDrive、XUI，一处浏览、复制安装地址、随开随用。">
+<meta name="theme-color" content="#0B0C0E">
+<link rel="canonical" href="https://www.xiaochengxu.dev/">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./assets/icons/www-192.png" sizes="192x192">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.xiaochengxu.dev/">
+<meta property="og:title" content="小程 · 应用中心">
+<meta property="og:description" content="为 XShell 精选的远程 PWA：装进托盘，随开随用，卸载零残留。">
+<meta property="og:image" content="https://www.xiaochengxu.dev/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="./assets/site.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="./" aria-label="小程应用中心">
+      <img src="./assets/icons/www-192.png" alt="" width="28" height="28">
+      <span>小程 <b>应用中心</b></span>
+    </a>
+    <nav class="nav">
+      <a href="#apps">应用</a>
+      <a href="https://xshell.xiaochengxu.dev/">XShell</a>
+      <a href="https://github.com/xiaochengxu-dev" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow">XShell 应用中心</p>
+      <h1>把应用装进桌面，<br><span class="grad">像小程序一样轻。</span></h1>
+      <p class="lede">小程应用中心是 XShell 的应用入口。应用是远程 PWA，壳负责安装、授权、会话与卸载；<b>不写注册表、不留垃圾、随开随用</b>。</p>
+      <div class="cta">
+        <a class="btn primary" href="https://xshell.xiaochengxu.dev/">获取 XShell</a>
+        <a class="btn ghost" href="#apps">浏览应用</a>
+      </div>
+      <ul class="facts">
+        <li><b>4</b><span>个应用</span></li>
+        <li><b>0</b><span>安装残留</span></li>
+        <li><b>本地</b><span>数据优先</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="apps" class="wrap apps">
+    <div class="section-head">
+      <div>
+        <h2>全部应用</h2>
+        <p class="muted">复制安装地址，在 XShell 面板「安装应用」里粘贴即可。</p>
+      </div>
+      <label class="search">
+        <span class="sr-only">搜索应用</span>
+        <input id="q" type="search" placeholder="搜索应用、能力或标签…" autocomplete="off">
+      </label>
+    </div>
+
+    <div class="chips" id="chips" role="tablist" aria-label="分类">
+      <button class="chip is-on" data-cat="all" role="tab" aria-selected="true">全部</button>
+    </div>
+
+    <div id="grid" class="grid" aria-live="polite"></div>
+    <p id="empty" class="empty" hidden>没有匹配的应用。</p>
+  </section>
+
+  <section class="wrap how">
+    <h2>三步装进 XShell</h2>
+    <ol class="steps">
+      <li><span>01</span><div><b>装壳</b><p>下载并运行 XShell，首次选择数据目录。</p></div></li>
+      <li><span>02</span><div><b>拿地址</b><p>在应用卡片上点「安装」，复制安装地址。</p></div></li>
+      <li><span>03</span><div><b>装应用</b><p>壳面板 → 安装应用 → 粘贴地址 → 批准权限。</p></div></li>
+    </ol>
+  </section>
+
+  <section class="wrap notice">
+    <div>
+      <h2>这是入口，不是下载站</h2>
+      <p>应用永远安装线上最新版，不提供历史版本；壳也不保存应用代码，离线能力由应用自己的 Service Worker 负责。</p>
+    </div>
+    <a class="btn ghost" href="https://xshell.xiaochengxu.dev/">了解 XShell</a>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-inner">
+    <span>© 2026 小程 · xiaochengxu.dev</span>
+    <span class="muted">应用运行在你的设备上；数据默认不离开本机。</span>
+  </div>
+</footer>
+
+<dialog id="detail" class="detail">
+  <div class="detail-head">
+    <img id="d-icon" alt="" width="48" height="48">
+    <div>
+      <h3 id="d-name"></h3>
+      <p id="d-tag" class="muted"></p>
+    </div>
+    <button class="icon-btn" id="d-close" aria-label="关闭">×</button>
+  </div>
+  <p id="d-desc" class="detail-desc"></p>
+  <dl class="kv">
+    <div><dt>安装地址</dt><dd><code id="d-url"></code></dd></div>
+    <div><dt>需要壳版本</dt><dd id="d-min"></dd></div>
+    <div><dt>权限</dt><dd id="d-perms"></dd></div>
+    <div><dt>数据</dt><dd id="d-data"></dd></div>
+  </dl>
+  <div class="detail-actions">
+    <button class="btn primary" id="d-install">复制安装地址</button>
+    <a class="btn ghost" id="d-open" target="_blank" rel="noopener">在浏览器打开</a>
+    <a class="btn ghost" id="d-repo" target="_blank" rel="noopener">源码</a>
+  </div>
+</dialog>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script src="./assets/site.js"></script>
+</body>
+</html>
