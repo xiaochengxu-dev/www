@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-02T13:30:00Z",
+  "updatedAt": "2026-12-02T13:29:51Z",
   "apps": [
     {
       "slug": "markdown-editor",
@@ -11,9 +11,21 @@
       "manifest": "https://markdown-editor.xiaochengxu.dev/manifest.webmanifest",
       "icon": "./assets/icons/markdown-editor.png",
       "minShellVersion": "0.2",
-      "permissions": ["fs.dir.external", "window.frameless", "clipboard", "notify"],
-      "categories": ["写作", "本地"],
-      "tags": ["Markdown", "离线", "本地优先"],
+      "permissions": [
+        "fs.dir.external",
+        "window.frameless",
+        "clipboard",
+        "notify"
+      ],
+      "categories": [
+        "写作",
+        "本地"
+      ],
+      "tags": [
+        "Markdown",
+        "离线",
+        "本地优先"
+      ],
       "data": "文档保存在本机：装壳后写入 XShell 数据目录；云同步只连你配置的 WebDAV/COS。",
       "repo": "https://github.com/xiaochengxu-dev/markdown-editor"
     },
@@ -26,9 +38,26 @@
       "manifest": "https://music-player.xiaochengxu.dev/manifest.webmanifest",
       "icon": "./assets/icons/music-player.png",
       "minShellVersion": "0.2",
-      "permissions": ["fs.dir.external", "win.overlay", "window.frameless", "hotkey.global", "notify", "clipboard", "net.fetch", "net.download", "svc.local"],
-      "categories": ["音乐", "本地"],
-      "tags": ["音乐", "歌词", "桌面歌词"],
+      "permissions": [
+        "fs.dir.external",
+        "win.overlay",
+        "window.frameless",
+        "hotkey.global",
+        "notify",
+        "clipboard",
+        "net.fetch",
+        "net.download",
+        "svc.local"
+      ],
+      "categories": [
+        "音乐",
+        "本地"
+      ],
+      "tags": [
+        "音乐",
+        "歌词",
+        "桌面歌词"
+      ],
       "data": "曲库与歌单存在本机；音乐文件不离开设备，在线音源只取播放地址。",
       "repo": "https://github.com/xiaochengxu-dev/music-player"
     },
@@ -41,9 +70,19 @@
       "manifest": "https://netdisk.xiaochengxu.dev/manifest.webmanifest",
       "icon": "./assets/icons/netdisk.png",
       "minShellVersion": "0.3",
-      "permissions": ["net.download", "fs.dir.request"],
-      "categories": ["文件", "工具"],
-      "tags": ["网盘", "COS", "分享"],
+      "permissions": [
+        "net.download",
+        "fs.dir.request"
+      ],
+      "categories": [
+        "文件",
+        "工具"
+      ],
+      "tags": [
+        "网盘",
+        "COS",
+        "分享"
+      ],
       "data": "文件存在你配置的存储后端；分享链接由服务端生成，可设密码与有效期。",
       "repo": "https://github.com/xiaochengxu-dev/netdisk"
     },
@@ -57,8 +96,15 @@
       "icon": "./assets/icons/ui.png",
       "minShellVersion": "0.0",
       "permissions": [],
-      "categories": ["设计", "开发"],
-      "tags": ["设计系统", "组件", "主题"],
+      "categories": [
+        "设计",
+        "开发"
+      ],
+      "tags": [
+        "设计系统",
+        "组件",
+        "主题"
+      ],
       "data": "无账号、无后端；主题与语言偏好存在浏览器本地。",
       "repo": "https://github.com/xiaochengxu-dev/ui"
     }
