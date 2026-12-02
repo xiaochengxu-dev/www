@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>XUI 设计系统 · 小程应用中心</title>
+<meta name="description" content="零依赖、零构建的高密度界面系统">
+<meta name="theme-color" content="#0B0C0E">
+<link rel="canonical" href="https://www.xiaochengxu.dev/apps/ui/">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" href="../../assets/icons/www-192.png" sizes="192x192">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://www.xiaochengxu.dev/apps/ui/">
+<meta property="og:title" content="XUI 设计系统">
+<meta property="og:description" content="零依赖、零构建的高密度界面系统">
+<meta property="og:image" content="https://www.xiaochengxu.dev/assets/shots/ui.jpg">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>
+  (function () { try { var t = localStorage.getItem("xcx-theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {} })();
+</script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="../../"><img src="../../assets/icons/www-192.png" alt="" width="28" height="28"><span>小程 <b>应用中心</b></span></a>
+    <div class="header-actions">
+      <nav class="nav">
+        <a href="../../#apps">应用</a>
+        <a href="https://plugins.xiaochengxu.dev/">插件</a>
+        <a href="https://xshell.xiaochengxu.dev/">XShell</a>
+        <a href="https://github.com/xiaochengxu-dev" rel="noopener">GitHub</a>
+      </nav>
+      <button class="theme-btn" id="theme-toggle" type="button" aria-label="切换明暗主题">◐</button>
+    </div>
+  </div>
+</header>
+<main class="wrap detail-page">
+  <a class="back" href="../../#apps">← 全部应用</a>
+  <div class="detail-hero">
+    <img class="app-icon-lg" src="../../assets/icons/ui.png" alt="" width="96" height="96">
+    <div>
+      <p class="tagline">零依赖、零构建的高密度界面系统</p>
+      <h1>XUI 设计系统</h1>
+      <p class="lede">零依赖、零构建的高密度界面系统</p>
+      <div class="cta">
+        <button class="btn primary" id="copy-install" data-url="https://ui.xiaochengxu.dev/">复制安装地址</button>
+        <a class="btn ghost" href="https://ui.xiaochengxu.dev/" target="_blank" rel="noopener">在浏览器打开</a>
+      </div>
+    </div>
+  </div>
+  <img class="shot" src="../../assets/shots/ui.jpg" alt="XUI 设计系统 界面截图" loading="lazy">
+  <div class="two-col">
+    <section class="prose">
+      <h2>它能做什么</h2>
+      <p>明暗双主题、多套皮肤、三档密度与动效，覆盖桌面 IDE / NLE / IM / 网盘等样板。展厅本身就是它的最佳示例。</p>
+      <div class="tags" style="margin:14px 0 22px"><span>设计系统</span><span>组件</span><span>主题</span></div>
+      
+      <h2>怎么装进 XShell</h2>
+      <ol>
+        <li>复制本页的安装地址。</li>
+        <li>打开 XShell 面板 →「安装应用」→ 粘贴地址。</li>
+        <li>确认来源、名称和权限，逐项批准。</li>
+      </ol>
+      <p class="muted">应用是远程 PWA，壳不保存代码；离线能力由应用自己的 Service Worker 负责。</p>
+    </section>
+    <aside class="info-card">
+      <h2>安装信息</h2>
+      <dl class="kv">
+        <div><dt>安装地址</dt><dd><code>https://ui.xiaochengxu.dev/</code></dd></div>
+        <div><dt>需要壳版本</dt><dd>0.0</dd></div>
+        <div><dt>权限</dt><dd>无额外权限</dd></div>
+        <div><dt>数据</dt><dd>无账号、无后端；主题与语言偏好存在浏览器本地。</dd></div>
+        <div><dt>源码</dt><dd><a href="https://github.com/xiaochengxu-dev/ui" rel="noopener">https://github.com/xiaochengxu-dev/ui</a></dd></div>
+        <div><dt>许可</dt><dd>MIT · <a href="../../license/">查看</a></dd></div>
+      </dl>
+    </aside>
+  </div>
+</main>
+<footer class="foot">
+  <div class="wrap foot-inner">
+    <span>© 2026 小程 · xiaochengxu.dev</span>
+    <span class="foot-links">
+      <a href="https://github.com/xiaochengxu-dev" rel="noopener">开源 · MIT</a>
+      <a href="../../license/">许可</a>
+      <a href="../../terms/">用户协议</a>
+      <a href="../../privacy/">隐私</a>
+    </span>
+  </div>
+</footer>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script src="../../assets/detail.js"></script>
+</body>
+</html>

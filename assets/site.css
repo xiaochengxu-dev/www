@@ -122,4 +122,59 @@ body.in-shell .shell-hint{display:block}
   .nav{gap:14px;font-size:13px}
   .facts{gap:22px}
   .notice{flex-direction:column;align-items:flex-start}
+  .two-col{grid-template-columns:1fr}
+  .detail-hero{grid-template-columns:1fr}
 }
+
+/* header actions + theme */
+.header-actions{display:flex;align-items:center;gap:14px}
+.theme-btn{width:34px;height:34px;border-radius:10px;border:1px solid var(--line2);background:transparent;color:var(--muted);font-size:16px;cursor:pointer}
+.theme-btn:hover{color:var(--text);background:rgba(255,255,255,.06)}
+
+/* footer links */
+.foot-links{display:flex;gap:16px;flex-wrap:wrap}
+.foot-links a:hover{color:var(--text)}
+
+/* app detail page */
+.back{display:inline-flex;align-items:center;gap:6px;color:var(--muted);font-size:13px;margin-top:8px}
+.back:hover{color:var(--text)}
+.detail-page{padding:30px 0 70px}
+.detail-hero{display:grid;grid-template-columns:104px 1fr;gap:22px;align-items:start;margin:22px 0 26px}
+.app-icon-lg{width:96px;height:96px;border-radius:22px;border:1px solid var(--line2);background:#0E1015;object-fit:cover}
+.detail-hero h1{font-size:clamp(30px,4.4vw,44px);margin:4px 0 0;line-height:1.1}
+.detail-hero .lede{margin:10px 0 0;font-size:16px}
+.detail-hero .cta{margin-top:18px}
+.shot{width:100%;border:1px solid var(--line);border-radius:16px;margin:6px 0 34px;box-shadow:var(--shadow)}
+.two-col{display:grid;grid-template-columns:1.35fr .9fr;gap:22px;align-items:start}
+.info-card{border:1px solid var(--line);border-radius:14px;padding:20px;background:var(--panel)}
+.info-card h2{font-size:17px;margin:0 0 12px}
+.info-card .kv div{grid-template-columns:84px 1fr}
+.prose h2{font-size:22px;margin:28px 0 8px}
+.prose p{color:var(--muted);margin:0 0 12px}
+.prose ul{color:var(--muted);padding-left:20px;margin:0 0 12px}
+.prose li{margin:4px 0}
+.tagline{margin:0;color:var(--accent);font-size:12px;font-weight:650;letter-spacing:.08em;text-transform:uppercase}
+
+/* light theme */
+html[data-theme="light"]{
+  color-scheme:light;
+  --bg:#F4F6FA;--panel:#FFFFFF;--panel2:#F8FAFD;--line:#E2E7F0;--line2:#D3DAE6;
+  --text:#151922;--muted:#5B6472;--faint:#7A8494;
+  --accent:#2F6FE4;--accent2:#6B4EE6;
+}
+html[data-theme="light"] body{
+  background:
+    radial-gradient(900px 500px at 15% -10%, rgba(47,111,228,.08), transparent 60%),
+    radial-gradient(700px 420px at 90% 0%, rgba(107,78,230,.06), transparent 55%),
+    var(--bg);
+}
+html[data-theme="light"] .top{background:rgba(255,255,255,.82)}
+html[data-theme="light"] .card{background:linear-gradient(180deg,rgba(0,0,0,.018),rgba(0,0,0,.004))}
+html[data-theme="light"] .card:hover{border-color:#B9C4D6}
+html[data-theme="light"] .btn.ghost{background:rgba(0,0,0,.02)}
+html[data-theme="light"] .btn.ghost:hover{background:rgba(0,0,0,.05)}
+html[data-theme="light"] .notice{background:linear-gradient(100deg,rgba(47,111,228,.07),rgba(107,78,230,.05))}
+html[data-theme="light"] .steps li,html[data-theme="light"] .info-card{background:#fff}
+html[data-theme="light"] .app-icon-lg{background:#fff}
+html[data-theme="light"] .theme-btn:hover{background:rgba(0,0,0,.05)}
+

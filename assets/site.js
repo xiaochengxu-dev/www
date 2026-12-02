@@ -20,16 +20,11 @@
   }
 
   function copy(text) {
-    if (navigator.clipboard && window.isSecureContext) {
-      return navigator.clipboard.writeText(text);
-    }
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text);
     return new Promise(function (resolve, reject) {
       var ta = document.createElement("textarea");
-      ta.value = text;
-      ta.style.position = "fixed";
-      ta.style.opacity = "0";
-      document.body.appendChild(ta);
-      ta.select();
+      ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
       try { document.execCommand("copy") ? resolve() : reject(new Error("copy failed")); }
       catch (e) { reject(e); }
       finally { document.body.removeChild(ta); }
@@ -71,26 +66,19 @@
         '<div><h3>' + esc(app.name) + '</h3><p class="tag">' + esc(app.tagline) + '</p></div>' +
       '</div>' +
       '<p class="desc">' + esc(app.description) + '</p>' +
-      '<div class="tags">' + (app.categories || []).map(function (c) {
-        return "<span>" + esc(c) + "</span>";
-      }).join("") + '</div>' +
+      '<div class="tags">' + (app.categories || []).map(function (c) { return "<span>" + esc(c) + "</span>"; }).join("") + '</div>' +
       '<div class="card-actions">' +
         '<button class="btn primary" data-install="' + esc(app.url) + '">安装</button>' +
         '<a class="btn ghost" href="' + esc(app.url) + '" target="_blank" rel="noopener">打开</a>' +
-        '<button class="btn ghost" data-detail="' + esc(app.slug) + '">详情</button>' +
+        '<a class="btn ghost" href="./apps/' + esc(app.slug) + '/">详情</a>' +
       '</div>';
-    var install = el.querySelector("[data-install]");
-    install.addEventListener("click", function () {
+    el.querySelector("[data-install]").addEventListener("click", function () {
       copy(app.url).then(function () {
         toast(inShell ? "已复制安装地址，在壳面板「安装应用」里粘贴" : "已复制安装地址");
       }).catch(function () { toast("复制失败，请手动选择：" + app.url); });
     });
-    el.querySelector("[data-detail]").addEventListener("click", function () { openDetail(app); });
     el.querySelector("a[target]").addEventListener("click", function (e) {
-      if (inShell) {
-        e.preventDefault();
-        toast("在壳里请用面板打开应用（跨域链接会被导航守卫拦截）");
-      }
+      if (inShell) { e.preventDefault(); toast("在壳里请用面板打开应用（跨域链接会被导航守卫拦截）"); }
     });
     return el;
   }
@@ -101,27 +89,6 @@
     grid.textContent = "";
     list.forEach(function (app) { grid.appendChild(card(app)); });
     document.getElementById("empty").hidden = list.length !== 0;
-  }
-
-  function openDetail(app) {
-    var d = document.getElementById("detail");
-    document.getElementById("d-icon").src = app.icon;
-    document.getElementById("d-name").textContent = app.name;
-    document.getElementById("d-tag").textContent = app.tagline;
-    document.getElementById("d-desc").textContent = app.description;
-    document.getElementById("d-url").textContent = app.url;
-    document.getElementById("d-min").textContent = app.minShellVersion ? "XShell ≥ " + app.minShellVersion : "无";
-    document.getElementById("d-perms").textContent = (app.permissions && app.permissions.length)
-      ? app.permissions.join("、") : "无额外权限";
-    document.getElementById("d-data").textContent = app.data || "—";
-    document.getElementById("d-open").href = app.url;
-    var repo = document.getElementById("d-repo");
-    if (app.repo) { repo.href = app.repo; repo.hidden = false; } else { repo.hidden = true; }
-    document.getElementById("d-install").onclick = function () {
-      copy(app.url).then(function () { toast("已复制安装地址"); })
-        .catch(function () { toast("复制失败：" + app.url); });
-    };
-    if (typeof d.showModal === "function") d.showModal(); else d.setAttribute("open", "");
   }
 
   function boot(data) {
@@ -137,14 +104,26 @@
     render();
   }
 
+  // theme
+  var themeBtn = document.getElementById("theme-toggle");
+  function currentTheme() {
+    return document.documentElement.dataset.theme || "dark";
+  }
+  function applyTheme(t) {
+    document.documentElement.dataset.theme = t;
+    try { localStorage.setItem("xcx-theme", t); } catch (e) {}
+    if (themeBtn) themeBtn.title = t === "light" ? "切换到深色" : "切换到浅色";
+  }
+  applyTheme(currentTheme());
+  if (themeBtn) {
+    themeBtn.addEventListener("click", function () {
+      applyTheme(currentTheme() === "light" ? "dark" : "light");
+    });
+  }
+
   document.getElementById("q").addEventListener("input", function (e) {
     state.q = e.target.value.trim();
     render();
-  });
-  var close = document.getElementById("d-close");
-  close.addEventListener("click", function () { document.getElementById("detail").close(); });
-  document.getElementById("detail").addEventListener("click", function (e) {
-    if (e.target === e.currentTarget) e.currentTarget.close();
   });
 
   fetch("./catalog.json", { cache: "no-cache" })

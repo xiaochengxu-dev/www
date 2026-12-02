@@ -8,7 +8,9 @@
 <meta name="theme-color" content="#0B0C0E">
 <link rel="canonical" href="https://www.xiaochengxu.dev/">
 <link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./favicon.ico" sizes="any">
 <link rel="icon" href="./assets/icons/www-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="./assets/icons/apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.xiaochengxu.dev/">
 <meta property="og:title" content="小程 · 应用中心">
@@ -16,6 +18,14 @@
 <meta property="og:image" content="https://www.xiaochengxu.dev/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="./assets/site.css">
+<script>
+  (function () {
+    try {
+      var t = localStorage.getItem("xcx-theme");
+      if (t) document.documentElement.dataset.theme = t;
+    } catch (e) {}
+  })();
+</script>
 </head>
 <body>
 <header class="top">
@@ -24,11 +34,15 @@
       <img src="./assets/icons/www-192.png" alt="" width="28" height="28">
       <span>小程 <b>应用中心</b></span>
     </a>
-    <nav class="nav">
-      <a href="#apps">应用</a>
-      <a href="https://xshell.xiaochengxu.dev/">XShell</a>
-      <a href="https://github.com/xiaochengxu-dev" rel="noopener">GitHub</a>
-    </nav>
+    <div class="header-actions">
+      <nav class="nav">
+        <a href="#apps">应用</a>
+        <a href="https://plugins.xiaochengxu.dev/">插件</a>
+        <a href="https://xshell.xiaochengxu.dev/">XShell</a>
+        <a href="https://github.com/xiaochengxu-dev" rel="noopener">GitHub</a>
+      </nav>
+      <button class="theme-btn" id="theme-toggle" type="button" aria-label="切换明暗主题">◐</button>
+    </div>
   </div>
 </header>
 
@@ -91,32 +105,15 @@
 <footer class="foot">
   <div class="wrap foot-inner">
     <span>© 2026 小程 · xiaochengxu.dev</span>
-    <span class="muted">应用运行在你的设备上；数据默认不离开本机。</span>
+    <span class="foot-links">
+      <a href="https://github.com/xiaochengxu-dev" rel="noopener">开源 · MIT</a>
+      <a href="https://plugins.xiaochengxu.dev/">插件</a>
+      <a href="./license/">许可</a>
+      <a href="./terms/">用户协议</a>
+      <a href="./privacy/">隐私</a>
+    </span>
   </div>
 </footer>
-
-<dialog id="detail" class="detail">
-  <div class="detail-head">
-    <img id="d-icon" alt="" width="48" height="48">
-    <div>
-      <h3 id="d-name"></h3>
-      <p id="d-tag" class="muted"></p>
-    </div>
-    <button class="icon-btn" id="d-close" aria-label="关闭">×</button>
-  </div>
-  <p id="d-desc" class="detail-desc"></p>
-  <dl class="kv">
-    <div><dt>安装地址</dt><dd><code id="d-url"></code></dd></div>
-    <div><dt>需要壳版本</dt><dd id="d-min"></dd></div>
-    <div><dt>权限</dt><dd id="d-perms"></dd></div>
-    <div><dt>数据</dt><dd id="d-data"></dd></div>
-  </dl>
-  <div class="detail-actions">
-    <button class="btn primary" id="d-install">复制安装地址</button>
-    <a class="btn ghost" id="d-open" target="_blank" rel="noopener">在浏览器打开</a>
-    <a class="btn ghost" id="d-repo" target="_blank" rel="noopener">源码</a>
-  </div>
-</dialog>
 
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 <script src="./assets/site.js"></script>

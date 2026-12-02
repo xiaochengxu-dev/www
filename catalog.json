@@ -27,7 +27,9 @@
         "本地优先"
       ],
       "data": "文档保存在本机：装壳后写入 XShell 数据目录；云同步只连你配置的 WebDAV/COS。",
-      "repo": "https://github.com/xiaochengxu-dev/markdown-editor"
+      "repo": "https://github.com/xiaochengxu-dev/markdown-editor",
+      "screenshot": "assets/shots/markdown-editor.jpg",
+      "license": "MIT"
     },
     {
       "slug": "music-player",
@@ -59,7 +61,9 @@
         "桌面歌词"
       ],
       "data": "曲库与歌单存在本机；音乐文件不离开设备，在线音源只取播放地址。",
-      "repo": "https://github.com/xiaochengxu-dev/music-player"
+      "repo": "https://github.com/xiaochengxu-dev/music-player",
+      "screenshot": "assets/shots/music-player.jpg",
+      "license": "MIT"
     },
     {
       "slug": "netdisk",
@@ -84,7 +88,10 @@
         "分享"
       ],
       "data": "文件存在你配置的存储后端；分享链接由服务端生成，可设密码与有效期。",
-      "repo": "https://github.com/xiaochengxu-dev/netdisk"
+      "repo": "https://github.com/xiaochengxu-dev/netdisk",
+      "screenshot": "assets/shots/netdisk.jpg",
+      "license": "MIT",
+      "plugin": "https://plugins.xiaochengxu.dev/plugins/xdrive-server/"
     },
     {
       "slug": "ui",
@@ -106,7 +113,9 @@
         "主题"
       ],
       "data": "无账号、无后端；主题与语言偏好存在浏览器本地。",
-      "repo": "https://github.com/xiaochengxu-dev/ui"
+      "repo": "https://github.com/xiaochengxu-dev/ui",
+      "screenshot": "assets/shots/ui.jpg",
+      "license": "MIT"
     }
   ]
 }
