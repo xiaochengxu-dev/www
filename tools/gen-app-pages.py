@@ -84,7 +84,7 @@ HEADER = """<!doctype html>
         <div><dt>权限</dt><dd>{perms}</dd></div>
         <div><dt>数据</dt><dd>{data}</dd></div>
         <div><dt>源码</dt><dd><a href="{repo}" rel="noopener">{repo}</a></dd></div>
-        <div><dt>许可</dt><dd>MIT · <a href="../../license/">查看</a></dd></div>
+        <div><dt>许可</dt><dd>MIT · <a href="../../licensing/">查看</a></dd></div>
       </dl>
     </aside>
   </div>
@@ -94,7 +94,7 @@ HEADER = """<!doctype html>
     <span>© 2026 小程 · xiaochengxu.dev</span>
     <span class="foot-links">
       <a href="https://github.com/xiaochengxu-dev" rel="noopener">开源 · MIT</a>
-      <a href="../../license/">许可</a>
+      <a href="../../licensing/">许可</a>
       <a href="../../terms/">用户协议</a>
       <a href="../../privacy/">隐私</a>
     </span>
