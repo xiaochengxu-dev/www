@@ -45,7 +45,8 @@
       <h1>云匣 XDrive</h1>
       <p class="lede">像资源管理器一样的网盘</p>
       <div class="cta">
-        <button class="btn primary" id="copy-install" data-url="https://netdisk.xiaochengxu.dev/">复制安装地址</button>
+        <button class="btn primary" id="xshell-install" data-link="xshell://install?url=https%3A%2F%2Fnetdisk.xiaochengxu.dev%2Fmanifest.webmanifest">在 XShell 中安装</button>
+        <button class="btn ghost" id="copy-install" data-url="https://netdisk.xiaochengxu.dev/manifest.webmanifest">复制安装地址</button>
         <a class="btn ghost" href="https://netdisk.xiaochengxu.dev/" target="_blank" rel="noopener">在浏览器打开</a>
       </div>
     </div>
@@ -59,18 +60,18 @@
       <h2>可选后端插件</h2><p>云匣可以配一个本地存储服务：<a href="https://plugins.xiaochengxu.dev/plugins/xdrive-server/">XDrive Server</a>（本地磁盘 / SeaweedFS / 腾讯云 COS）。不装插件时只能浏览静态界面，登录和文件操作不可用。</p>
       <h2>怎么装进 XShell</h2>
       <ol>
-        <li>复制本页的安装地址。</li>
-        <li>打开 XShell 面板 →「安装应用」→ 粘贴地址。</li>
-        <li>确认来源、名称和权限，逐项批准。</li>
+        <li>点上面的「在 XShell 中安装」（还没装壳就先装 <a href="https://xshell.xiaochengxu.dev/">XShell</a>）。</li>
+        <li>浏览器会问一次「是否打开 XShell」，允许即可。</li>
+        <li>在壳里确认来源、名称和权限，逐项批准。没反应就用「复制安装地址」手动粘贴。</li>
       </ol>
       <p class="muted">应用是远程 PWA，壳不保存代码；离线能力由应用自己的 Service Worker 负责。</p>
     </section>
     <aside class="info-card">
       <h2>安装信息</h2>
       <dl class="kv">
-        <div><dt>安装地址</dt><dd><code>https://netdisk.xiaochengxu.dev/</code></dd></div>
-        <div><dt>需要壳版本</dt><dd>0.3</dd></div>
-        <div><dt>权限</dt><dd>net.download、fs.dir.request</dd></div>
+        <div><dt>安装地址</dt><dd><code>https://netdisk.xiaochengxu.dev/manifest.webmanifest</code></dd></div>
+        <div><dt>需要壳版本</dt><dd>0.5</dd></div>
+        <div><dt>权限</dt><dd>net.download、fs.dir.request、svc.local</dd></div>
         <div><dt>数据</dt><dd>文件存在你配置的存储后端；分享链接由服务端生成，可设密码与有效期。</dd></div>
         <div><dt>源码</dt><dd><a href="https://github.com/xiaochengxu-dev/netdisk" rel="noopener">https://github.com/xiaochengxu-dev/netdisk</a></dd></div>
         <div><dt>许可</dt><dd>MIT · <a href="../../licensing/">查看</a></dd></div>

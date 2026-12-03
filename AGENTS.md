@@ -6,19 +6,28 @@
 ## 提交前跑什么
 
 ```powershell
-python tools/gen-app-pages.py    # 从 catalog.json 重新生成 apps/<slug>/index.html + 首页卡片/分类
-python -m http.server 8787       # 推之前先看一眼：http://127.0.0.1:8787/
+python tools/gen-app-pages.py             # 从 catalog.json 重新生成 apps/<slug>/index.html + 首页卡片/分类
+python tools/check-catalog-manifest.py    # catalog 的 permissions/minShellVersion 与各应用 manifest 对齐
+python -m http.server 8787               # 推之前先看一眼：http://127.0.0.1:8787/
 ```
 
 发布第 2 步会挡住这些情况：必需文件缺失、`catalog.json` / `manifest.webmanifest` 不是合法 JSON、
 app 缺 `slug/name/url`、`url` 不是 https、`apps/<slug>/index.html` 不存在、首页缺该 app 的卡片
-（`data-slug` 检查）、本地静态资源没带 `?v=__BUILD_ID__`、`screenshot` 指向的文件不存在。
+（`data-slug` 检查）、本地静态资源没带 `?v=__BUILD_ID__`、`screenshot` 指向的文件不存在，
+以及 **catalog 与线上 manifest 的权限 / 最低壳版本不一致**（`check-catalog-manifest.py`）。
 
 ## 坑
 
 - **`catalog.json` 是唯一数据源**，详情页**和首页卡片**都是生成物（静态多页，为了被搜索引擎收录、也能被 XShell 直接打开）。
   改了 catalog 不重跑 `gen-app-pages.py`：详情页缺失、首页缺卡片——详情页会在发布第 2 步被挡住，
   首页缺卡片同样会被第 2 步的 `data-slug` 检查挡住，不会半上线，但会白推一次。
+- **安装按钮走深链 `xshell://install?url=<manifest>`**，`manifest` 字段就是规范安装地址
+  （别改成应用根地址：壳直接吃 manifest，少一跳、少一种「页面改了标签」的失败）。
+  协议没注册时浏览器是静默失败，所以每个入口都必须留「复制安装地址」的兜底——
+  详情页是独立按钮，首页卡片是先复制再唤起。壳侧契约见 `XShell/docs/xshell-深链与在线安装.md`。
+- **`permissions` / `minShellVersion` 必须跟应用 manifest 对得上**：这两列是手写的，
+  而真正的门槛在 manifest 的 `x_shell` 里。改应用权限/最低壳版本时同步改 catalog，
+  否则 `check-catalog-manifest.py` 会让发布第 2 步失败（这是故意的）。
 - 首页 `index.html` 里 `<!-- gen:chips:start/end -->`、`<!-- gen:apps:start/end -->` 两段是生成区，
   **手写的卡片会在下次生成时被覆盖**；`assets/site.js` 只做按 `data-cats` / `data-hay` 的显示隐藏，
   不再 fetch `catalog.json`（无 JS 也能看到全部应用，首屏也没有空网格闪烁）。

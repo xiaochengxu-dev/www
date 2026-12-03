@@ -6,10 +6,21 @@
 import html
 import json
 from pathlib import Path
+from urllib.parse import quote
 
 ROOT = Path(__file__).resolve().parent.parent
 CATALOG = json.loads((ROOT / "catalog.json").read_text(encoding="utf-8"))
 BASE = "https://www.xiaochengxu.dev"
+
+
+def install_url(app) -> str:
+    """规范安装地址 = manifest URL（壳能直接吃；缺省才退回应用根地址）。"""
+    return app.get("manifest") or app["url"]
+
+
+def deep_link(app) -> str:
+    """站点按钮用的深链：`xshell://install?url=<encoded manifest>`（与壳协议约定一致）。"""
+    return "xshell://install?url=" + quote(install_url(app), safe="")
 
 HOME = ROOT / "index.html"
 # 首页里这两段由本脚本生成：标记之间整段替换，手写的卡片会在下次生成时被覆盖
@@ -63,7 +74,8 @@ HEADER = """<!doctype html>
       <h1>{name}</h1>
       <p class="lede">{desc}</p>
       <div class="cta">
-        <button class="btn primary" id="copy-install" data-url="{url}">复制安装地址</button>
+        <button class="btn primary" id="xshell-install" data-link="{xlink}">在 XShell 中安装</button>
+        <button class="btn ghost" id="copy-install" data-url="{install}">复制安装地址</button>
         <a class="btn ghost" href="{url}" target="_blank" rel="noopener">在浏览器打开</a>
       </div>
     </div>
@@ -77,16 +89,16 @@ HEADER = """<!doctype html>
       {plugin_block}
       <h2>怎么装进 XShell</h2>
       <ol>
-        <li>复制本页的安装地址。</li>
-        <li>打开 XShell 面板 →「安装应用」→ 粘贴地址。</li>
-        <li>确认来源、名称和权限，逐项批准。</li>
+        <li>点上面的「在 XShell 中安装」（还没装壳就先装 <a href="https://xshell.xiaochengxu.dev/">XShell</a>）。</li>
+        <li>浏览器会问一次「是否打开 XShell」，允许即可。</li>
+        <li>在壳里确认来源、名称和权限，逐项批准。没反应就用「复制安装地址」手动粘贴。</li>
       </ol>
       <p class="muted">应用是远程 PWA，壳不保存代码；离线能力由应用自己的 Service Worker 负责。</p>
     </section>
     <aside class="info-card">
       <h2>安装信息</h2>
       <dl class="kv">
-        <div><dt>安装地址</dt><dd><code>{url}</code></dd></div>
+        <div><dt>安装地址</dt><dd><code>{install}</code></dd></div>
         <div><dt>需要壳版本</dt><dd>{minver}</dd></div>
         <div><dt>权限</dt><dd>{perms}</dd></div>
         <div><dt>数据</dt><dd>{data}</dd></div>
@@ -145,7 +157,7 @@ def card_html(app, index=99) -> str:
         <p class="desc">{esc(app['description'])}</p>
         <div class="tags">{tags}</div>
         <div class="card-actions">
-          <button class="btn primary" type="button" data-install="{esc(app['url'])}">安装</button>
+          <button class="btn primary" type="button" data-install="{esc(install_url(app))}" data-xshell="{esc(deep_link(app))}">安装</button>
           <a class="btn ghost" href="{esc(app['url'])}" target="_blank" rel="noopener">打开</a>
           <a class="btn ghost" href="./apps/{esc(app['slug'])}/">详情</a>
         </div>
@@ -242,6 +254,8 @@ def main():
             name=html.escape(app["name"]),
             description=html.escape(app["description"]),
             url=html.escape(app["url"]),
+            install=html.escape(install_url(app)),
+            xlink=html.escape(deep_link(app)),
             screenshot=html.escape(app["screenshot"]),
             tags=tags,
             plugin_block=plugin_block,

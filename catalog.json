@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-02T14:09:33Z",
+  "updatedAt": "2026-12-03T10:00:00Z",
   "apps": [
     {
       "slug": "markdown-editor",
@@ -73,10 +73,11 @@
       "url": "https://netdisk.xiaochengxu.dev/",
       "manifest": "https://netdisk.xiaochengxu.dev/manifest.webmanifest",
       "icon": "./assets/icons/netdisk.png",
-      "minShellVersion": "0.3",
+      "minShellVersion": "0.5",
       "permissions": [
         "net.download",
-        "fs.dir.request"
+        "fs.dir.request",
+        "svc.local"
       ],
       "categories": [
         "文件",

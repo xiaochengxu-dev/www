@@ -45,7 +45,8 @@
       <h1>音匣 XPlayer</h1>
       <p class="lede">本地音乐播放器，桌面歌词与迷你播放器</p>
       <div class="cta">
-        <button class="btn primary" id="copy-install" data-url="https://music-player.xiaochengxu.dev/">复制安装地址</button>
+        <button class="btn primary" id="xshell-install" data-link="xshell://install?url=https%3A%2F%2Fmusic-player.xiaochengxu.dev%2Fmanifest.webmanifest">在 XShell 中安装</button>
+        <button class="btn ghost" id="copy-install" data-url="https://music-player.xiaochengxu.dev/manifest.webmanifest">复制安装地址</button>
         <a class="btn ghost" href="https://music-player.xiaochengxu.dev/" target="_blank" rel="noopener">在浏览器打开</a>
       </div>
     </div>
@@ -59,16 +60,16 @@
       
       <h2>怎么装进 XShell</h2>
       <ol>
-        <li>复制本页的安装地址。</li>
-        <li>打开 XShell 面板 →「安装应用」→ 粘贴地址。</li>
-        <li>确认来源、名称和权限，逐项批准。</li>
+        <li>点上面的「在 XShell 中安装」（还没装壳就先装 <a href="https://xshell.xiaochengxu.dev/">XShell</a>）。</li>
+        <li>浏览器会问一次「是否打开 XShell」，允许即可。</li>
+        <li>在壳里确认来源、名称和权限，逐项批准。没反应就用「复制安装地址」手动粘贴。</li>
       </ol>
       <p class="muted">应用是远程 PWA，壳不保存代码；离线能力由应用自己的 Service Worker 负责。</p>
     </section>
     <aside class="info-card">
       <h2>安装信息</h2>
       <dl class="kv">
-        <div><dt>安装地址</dt><dd><code>https://music-player.xiaochengxu.dev/</code></dd></div>
+        <div><dt>安装地址</dt><dd><code>https://music-player.xiaochengxu.dev/manifest.webmanifest</code></dd></div>
         <div><dt>需要壳版本</dt><dd>0.2</dd></div>
         <div><dt>权限</dt><dd>fs.dir.external、win.overlay、window.frameless、hotkey.global、notify、clipboard、net.fetch、net.download、svc.local</dd></div>
         <div><dt>数据</dt><dd>曲库与歌单存在本机；音乐文件不离开设备，在线音源只取播放地址。</dd></div>

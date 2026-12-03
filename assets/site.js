@@ -84,8 +84,15 @@
       var install = target.closest("[data-install]");
       if (install) {
         var url = install.dataset.install;
+        var link = install.dataset.xshell;
+        // 先复制、再唤起：协议没注册时浏览器是静默失败，复制是唯一的后路。
         copy(url).then(function () {
-          toast(inShell ? "已复制安装地址，在壳面板「安装应用」里粘贴" : "已复制安装地址");
+          if (link && !inShell) {
+            window.location.href = link;
+            toast("正在唤起 XShell；没反应就粘贴已复制的安装地址");
+          } else {
+            toast(inShell ? "已复制安装地址，在壳面板「安装应用」里粘贴" : "已复制安装地址");
+          }
         }).catch(function () { toast("复制失败，请手动选择：" + url); });
         return;
       }

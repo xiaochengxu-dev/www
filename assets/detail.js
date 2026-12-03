@@ -23,6 +23,19 @@
         .catch(function () { toast("复制失败：" + btn.dataset.url); });
     });
   }
+  // 「在 XShell 中安装」：走自定义协议唤起壳（壳那边只预填，权限仍要用户批准）。
+  // 没装壳 / 没注册协议时浏览器会静默失败，所以按钮旁边必须一直留着「复制安装地址」。
+  var xbtn = document.getElementById("xshell-install");
+  if (xbtn) {
+    xbtn.addEventListener("click", function () {
+      if (window.__XSHELL__ || window.XSHELL) {
+        toast("已在 XShell 里，直接用面板「安装应用」即可");
+        return;
+      }
+      window.location.href = xbtn.dataset.link;
+      setTimeout(function () { toast("没反应？点「复制安装地址」手动粘贴"); }, 1500);
+    });
+  }
   var themeBtn = document.getElementById("theme-toggle");
   function currentTheme() {
     return document.documentElement.dataset.theme || "dark";
