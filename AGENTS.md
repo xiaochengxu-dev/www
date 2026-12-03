@@ -30,3 +30,7 @@ app 缺 `slug/name/url`、`url` 不是 https、`apps/<slug>/index.html` 不存�
   两边不一致会直接发布失败（这是故意的：静默降级比发布失败难查得多）。
 - **换版靠 `assets/pwa.js`**：注册 SW + 比对 `<meta name="build-id">` 与 `/build.json`，发布后自动刷新。
   新增页面要带上 `pwa.js` 和 `__BUILD_ID__`，否则那个页面永远不会自动换版。
+- **验收夹具不进目录**：`#apps` 只列面向用户的产品。`xshell-test` 这类测试台 / 调试页不收录进
+  `catalog.json`（页面申请的 `fs.dir.external` / `win.overlay` 等是真实能力，从目录点进去容易被
+  一路批准）。依据与推翻条件见私有仓 `ops/decisions/0003-test-bench-not-in-app-catalog.md`；
+  真要曝光只在页脚加「开发者」文字链接，不生成卡片与详情页。
