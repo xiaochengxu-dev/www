@@ -22,8 +22,11 @@ app 缺 `slug/name/url`、`url` 不是 https、`apps/<slug>/index.html` 不存�
 - 首页 `index.html` 里 `<!-- gen:chips:start/end -->`、`<!-- gen:apps:start/end -->` 两段是生成区，
   **手写的卡片会在下次生成时被覆盖**；`assets/site.js` 只做按 `data-cats` / `data-hay` 的显示隐藏，
   不再 fetch `catalog.json`（无 JS 也能看到全部应用，首屏也没有空网格闪烁）。
-- **`www.sh` 第 5 步的线上自校验路径是写死的**（`/apps/markdown-editor/` 等四条）。新增 app 不会自动加进去，
-  所以「自校验通过」不代表新 app 的详情页可达；新增 app 后手工 `curl` 一次。
+- **`sitemap.xml` 也是生成物**（URL 集合 + `lastmod` 都来自 `catalog.json`）。新增 app 不重跑生成器，
+  发布第 2 步会报「sitemap 与 catalog 不一致」并挡住。
+- **第 2 步还会挡两种「静默坏」**：某个页面漏了 `pwa.js` 或 `<meta name=build-id>`（那一页永远不换版），
+  以及本地静态资源没带 `?v=__BUILD_ID__`。第 5 步的详情页路径是从 `catalog.json` 推出来的，
+  新增 app 自动纳入自校验，不用再手工 `curl`。
 - `screenshot` 也必须一并提交，缺了同样挡在发布前。
 - 站点是**静态多页**，不是前端 router：不要为了让详情页「单页化」而改掉 `apps/<slug>/index.html` 的结构。
 - **`__BUILD_ID__` 是流水线占位符**：页面里 `${资源}?v=__BUILD_ID__` 和 `<meta name="build-id">` 由

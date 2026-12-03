@@ -131,13 +131,15 @@ def haystack(app) -> str:
     return " ".join(str(p or "") for p in parts).lower()
 
 
-def card_html(app) -> str:
+def card_html(app, index=99) -> str:
     cats = app.get("categories") or []
     tags = "".join(f"<span>{esc(t)}</span>" for t in (app.get("tags") or cats))
     icon = esc(app["icon"].lstrip("./"))
+    # 前两张卡片在首屏可见：懒加载反而推迟首屏图（规范 WEB-04：首屏图别 lazy）
+    lazy = "" if index < 2 else ' loading="lazy"'
     return f"""      <article class="card" data-slug="{esc(app['slug'])}" data-cats="{esc(' '.join(cats))}" data-hay="{esc(haystack(app))}">
         <div class="card-top">
-          <img class="card-icon" src="./{icon}?v=__BUILD_ID__" alt="" width="56" height="56" loading="lazy">
+          <img class="card-icon" src="./{icon}?v=__BUILD_ID__" alt="" width="56" height="56"{lazy}>
           <div><h3>{esc(app['name'])}</h3><p class="tag">{esc(app['tagline'])}</p></div>
         </div>
         <p class="desc">{esc(app['description'])}</p>
@@ -181,9 +183,39 @@ def render_home() -> None:
 
     text = HOME.read_text(encoding="utf-8")
     text = replace_block(text, CHIPS_MARK, "\n".join(chips))
-    text = replace_block(text, APPS_MARK, "\n".join(card_html(a) for a in apps))
+    text = replace_block(text, APPS_MARK, "\n".join(card_html(a, i) for i, a in enumerate(apps)))
     HOME.write_text(text, encoding="utf-8")
     print(f"wrote {HOME}（{len(apps)} 张卡片，{len(cats)} 个分类）")
+    render_sitemap(apps)
+
+
+def render_sitemap(apps) -> None:
+    """sitemap.xml 也由 catalog 生成。
+
+    以前 lastmod 写死成某一天、新增 app 也不会进 sitemap——手写的东西必然过期。
+    这里 URL 集合完全由 catalog 推导，lastmod 取 catalog.updatedAt，
+    发布第 2 步会校验「catalog 里每个 slug 都在 sitemap 里」。
+    """
+    lastmod = str(CATALOG.get("updatedAt") or "")[:10]
+    rows = [f'<url><loc>{BASE}/</loc><lastmod>{lastmod}</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>']
+    for app in apps:
+        rows.append(
+            f'<url><loc>{BASE}/apps/{html.escape(app["slug"])}/</loc>'
+            f'<lastmod>{lastmod}</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>'
+        )
+    for path, freq in (("terms/", "yearly"), ("privacy/", "yearly"), ("licensing/", "yearly")):
+        rows.append(
+            f'<url><loc>{BASE}/{path}</loc><lastmod>{lastmod}</lastmod>'
+            f'<changefreq>{freq}</changefreq><priority>0.3</priority></url>'
+        )
+    text = (
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  '
+        + "\n  ".join(rows)
+        + "\n</urlset>\n"
+    )
+    (ROOT / "sitemap.xml").write_text(text, encoding="utf-8")
+    print(f"wrote {ROOT / 'sitemap.xml'}（{len(rows)} 条）")
 
 
 def main():
