@@ -27,8 +27,8 @@ HEADER = """<!doctype html>
 <!-- 发布流水线把 __BUILD_ID__ 换成本次构建号（meta 自证版本 + 资源 ?v= 走一年 immutable） -->
 <meta name="build-id" content="__BUILD_ID__">
 <link rel="canonical" href="{canonical}">
-<link rel="icon" href="../../favicon.ico" sizes="any">
-<link rel="icon" href="../../assets/icons/www-192.png" sizes="192x192">
+<link rel="icon" href="../../favicon.ico?v=__BUILD_ID__" sizes="any">
+<link rel="icon" href="../../assets/icons/www-192.png?v=__BUILD_ID__" sizes="192x192">
 <meta property="og:type" content="article">
 <meta property="og:url" content="{canonical}">
 <meta property="og:title" content="{title}">
@@ -42,7 +42,7 @@ HEADER = """<!doctype html>
 <body>
 <header class="top">
   <div class="wrap top-inner">
-    <a class="brand" href="../../"><img src="../../assets/icons/www-192.png" alt="" width="28" height="28"><span>小程 <b>应用中心</b></span></a>
+    <a class="brand" href="../../"><img src="../../assets/icons/www-192.png?v=__BUILD_ID__" alt="" width="28" height="28"><span>小程 <b>应用中心</b></span></a>
     <div class="header-actions">
       <nav class="nav">
         <a href="../../#apps">应用</a>
@@ -137,7 +137,7 @@ def card_html(app) -> str:
     icon = esc(app["icon"].lstrip("./"))
     return f"""      <article class="card" data-slug="{esc(app['slug'])}" data-cats="{esc(' '.join(cats))}" data-hay="{esc(haystack(app))}">
         <div class="card-top">
-          <img class="card-icon" src="./{icon}" alt="" width="56" height="56" loading="lazy">
+          <img class="card-icon" src="./{icon}?v=__BUILD_ID__" alt="" width="56" height="56" loading="lazy">
           <div><h3>{esc(app['name'])}</h3><p class="tag">{esc(app['tagline'])}</p></div>
         </div>
         <p class="desc">{esc(app['description'])}</p>
