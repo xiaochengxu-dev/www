@@ -6,6 +6,8 @@
 <title>小程 · 应用中心 — 把应用装进桌面</title>
 <meta name="description" content="小程应用中心：为 XShell 精选的远程 PWA。墨匣 XNote、音匣 XPlayer、云匣 XDrive、XUI，一处浏览、复制安装地址、随开随用。">
 <meta name="theme-color" content="#0B0C0E">
+<!-- 发布流水线把 __BUILD_ID__ 换成本次构建号：页面自证版本，前端据此比对 /build.json -->
+<meta name="build-id" content="__BUILD_ID__">
 <link rel="canonical" href="https://www.xiaochengxu.dev/">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./favicon.ico" sizes="any">
@@ -17,7 +19,7 @@
 <meta property="og:description" content="为 XShell 精选的远程 PWA：装进托盘，随开随用，卸载零残留。">
 <meta property="og:image" content="https://www.xiaochengxu.dev/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="./assets/site.css">
+<link rel="stylesheet" href="./assets/site.css?v=__BUILD_ID__">
 <script>
   (function () {
     try {
@@ -116,6 +118,7 @@
 </footer>
 
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
-<script src="./assets/site.js"></script>
+<script src="./assets/site.js?v=__BUILD_ID__"></script>
+<script src="./assets/pwa.js?v=__BUILD_ID__"></script>
 </body>
 </html>

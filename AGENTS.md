@@ -22,3 +22,11 @@ app 缺 `slug/name/url`、`url` 不是 https、`apps/<slug>/index.html` 不存�
   所以「自校验通过」不代表新 app 的详情页可达；新增 app 后手工 `curl` 一次。
 - `screenshot` 也必须一并提交，缺了同样挡在发布前。
 - 站点是**静态多页**，不是前端 router：不要为了让详情页「单页化」而改掉 `apps/<slug>/index.html` 的结构。
+- **`__BUILD_ID__` 是流水线占位符**：页面里 `${资源}?v=__BUILD_ID__` 和 `<meta name="build-id">` 由
+  `webhook/projects/lib/inject-build-id.sh` 换成本次构建号（本地看到占位符是正常的，别手动改成真实值）。
+  `sw.js` 首行 `const VERSION = "...";` 的写法也不能改——注入器按这一行 sed 缓存名。
+- **缓存分四层，改 nginx 要同步改断言**：HTML/manifest/协议页 `no-cache`、`/build.json` `no-store`、
+  `/sw.js` `no-cache`、带 `?v=` 的资源一年 `immutable`。`webhook/projects/www.sh` 第 5 步逐条断言，
+  两边不一致会直接发布失败（这是故意的：静默降级比发布失败难查得多）。
+- **换版靠 `assets/pwa.js`**：注册 SW + 比对 `<meta name="build-id">` 与 `/build.json`，发布后自动刷新。
+  新增页面要带上 `pwa.js` 和 `__BUILD_ID__`，否则那个页面永远不会自动换版。

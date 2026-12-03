@@ -6,6 +6,8 @@
 <title>墨匣 XNote · 小程应用中心</title>
 <meta name="description" content="本地优先的 Markdown 编辑器">
 <meta name="theme-color" content="#0B0C0E">
+<!-- 发布流水线把 __BUILD_ID__ 换成本次构建号（meta 自证版本 + 资源 ?v= 走一年 immutable） -->
+<meta name="build-id" content="__BUILD_ID__">
 <link rel="canonical" href="https://www.xiaochengxu.dev/apps/markdown-editor/">
 <link rel="icon" href="../../favicon.ico" sizes="any">
 <link rel="icon" href="../../assets/icons/www-192.png" sizes="192x192">
@@ -14,7 +16,7 @@
 <meta property="og:title" content="墨匣 XNote">
 <meta property="og:description" content="本地优先的 Markdown 编辑器">
 <meta property="og:image" content="https://www.xiaochengxu.dev/assets/shots/markdown-editor.jpg">
-<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/site.css?v=__BUILD_ID__">
 <script>
   (function () { try { var t = localStorage.getItem("xcx-theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {} })();
 </script>
@@ -37,7 +39,7 @@
 <main class="wrap detail-page">
   <a class="back" href="../../#apps">← 全部应用</a>
   <div class="detail-hero">
-    <img class="app-icon-lg" src="../../assets/icons/markdown-editor.png" alt="" width="96" height="96">
+    <img class="app-icon-lg" src="../../assets/icons/markdown-editor.png?v=__BUILD_ID__" alt="" width="96" height="96">
     <div>
       <p class="tagline">本地优先的 Markdown 编辑器</p>
       <h1>墨匣 XNote</h1>
@@ -48,7 +50,7 @@
       </div>
     </div>
   </div>
-  <img class="shot" src="../../assets/shots/markdown-editor.jpg" alt="墨匣 XNote 界面截图" loading="lazy">
+  <img class="shot" src="../../assets/shots/markdown-editor.jpg?v=__BUILD_ID__" alt="墨匣 XNote 界面截图" loading="lazy">
   <div class="two-col">
     <section class="prose">
       <h2>它能做什么</h2>
@@ -88,6 +90,7 @@
   </div>
 </footer>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
-<script src="../../assets/detail.js"></script>
+<script src="../../assets/detail.js?v=__BUILD_ID__"></script>
+<script src="../../assets/pwa.js?v=__BUILD_ID__"></script>
 </body>
 </html>

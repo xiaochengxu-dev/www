@@ -19,6 +19,8 @@ HEADER = """<!doctype html>
 <title>{title} · 小程应用中心</title>
 <meta name="description" content="{desc}">
 <meta name="theme-color" content="#0B0C0E">
+<!-- 发布流水线把 __BUILD_ID__ 换成本次构建号（meta 自证版本 + 资源 ?v= 走一年 immutable） -->
+<meta name="build-id" content="__BUILD_ID__">
 <link rel="canonical" href="{canonical}">
 <link rel="icon" href="../../favicon.ico" sizes="any">
 <link rel="icon" href="../../assets/icons/www-192.png" sizes="192x192">
@@ -27,7 +29,7 @@ HEADER = """<!doctype html>
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
 <meta property="og:image" content="{ogimage}">
-<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/site.css?v=__BUILD_ID__">
 <script>
   (function () {{ try {{ var t = localStorage.getItem("xcx-theme"); if (t) document.documentElement.dataset.theme = t; }} catch (e) {{}} }})();
 </script>
@@ -50,7 +52,7 @@ HEADER = """<!doctype html>
 <main class="wrap detail-page">
   <a class="back" href="../../#apps">← 全部应用</a>
   <div class="detail-hero">
-    <img class="app-icon-lg" src="../../{icon}" alt="" width="96" height="96">
+    <img class="app-icon-lg" src="../../{icon}?v=__BUILD_ID__" alt="" width="96" height="96">
     <div>
       <p class="tagline">{tagline}</p>
       <h1>{name}</h1>
@@ -61,7 +63,7 @@ HEADER = """<!doctype html>
       </div>
     </div>
   </div>
-  <img class="shot" src="../../{screenshot}" alt="{name} 界面截图" loading="lazy">
+  <img class="shot" src="../../{screenshot}?v=__BUILD_ID__" alt="{name} 界面截图" loading="lazy">
   <div class="two-col">
     <section class="prose">
       <h2>它能做什么</h2>
@@ -101,7 +103,8 @@ HEADER = """<!doctype html>
   </div>
 </footer>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
-<script src="../../assets/detail.js"></script>
+<script src="../../assets/detail.js?v=__BUILD_ID__"></script>
+<script src="../../assets/pwa.js?v=__BUILD_ID__"></script>
 </body>
 </html>
 """

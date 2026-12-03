@@ -26,9 +26,9 @@ python -m http.server 8787
 
 1. 同步仓库
 2. 校验 `catalog.json` / manifest / 页面引用
-3. 生成 `.gz` / `.br` 预压缩
+3. 注入 build-id（meta / `?v=` / sw.js VERSION / build.json），生成 `.gz` / `.br` 预压缩
 4. rsync 到香港 `/srv/sites/xiaochengxu/www/releases/<build-id>/`，切换 `current`
-5. 公网自校验
+5. 公网自校验：页面 meta、build.json、sw.js 版本、gzip/brotli 命中、缓存头
 
 **没有版本目录、没有下载页**：应用永远指向线上最新版。
 
