@@ -30,6 +30,10 @@ app 缺 `slug/name/url`、`url` 不是 https、`apps/<slug>/index.html` 不存�
   两边不一致会直接发布失败（这是故意的：静默降级比发布失败难查得多）。
 - **换版靠 `assets/pwa.js`**：注册 SW + 比对 `<meta name="build-id">` 与 `/build.json`，发布后自动刷新。
   新增页面要带上 `pwa.js` 和 `__BUILD_ID__`，否则那个页面永远不会自动换版。
+- **`sw.js` 的导航是「缓存优先 + 后台换新」，别改回网络优先**：那等于每次打开都多一个往返，
+  而新鲜度已经由 build-id 探针负责（见上一条）。`SHELL` 里的资源 URL 用 `"?v=" + VERSION` 拼，
+  预缓存才和页面实际请求的 URL 对得上。发布后客户端的换版路径是：导航时校验 `sw.js`（no-cache）
+  → 新 worker 装上即 `skipWaiting` 接管 → `controllerchange` 刷新；最迟 60s 也会被 `/build.json` 兜住。
 - **验收夹具不进目录**：`#apps` 只列面向用户的产品。`xshell-test` 这类测试台 / 调试页不收录进
   `catalog.json`（页面申请的 `fs.dir.external` / `win.overlay` 等是真实能力，从目录点进去容易被
   一路批准）。依据与推翻条件见私有仓 `ops/decisions/0003-test-bench-not-in-app-catalog.md`；
