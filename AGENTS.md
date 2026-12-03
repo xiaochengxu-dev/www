@@ -61,3 +61,7 @@ app 缺 `slug/name/url`、`url` 不是 https、`apps/<slug>/index.html` 不存�
   `catalog.json`（页面申请的 `fs.dir.external` / `win.overlay` 等是真实能力，从目录点进去容易被
   一路批准）。依据与推翻条件见私有仓 `ops/decisions/0003-test-bench-not-in-app-catalog.md`；
   真要曝光只在页脚加「开发者」文字链接，不生成卡片与详情页。
+- **顶栏 / 页脚有两份**：`index.html` 里手写一份，`tools/gen-app-pages.py` 模板里还有一份（详情页用它）。
+  改导航条目、页脚版权或链接时，**两处一起改再跑一次生成器**，否则首页和详情页会分叉。外壳由三站共用：
+  `www` / `plugins` / `xshell-web` 必须同一次一起改，根仓 `node tools/webapp-audit.mjs` 的 WEB-05 会比
+  token / `.wrap` / 导航文案 / 页脚文案（GitHub 是纯图标链接，用 `aria-label` 参与比对）。
