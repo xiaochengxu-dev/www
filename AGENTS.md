@@ -12,7 +12,7 @@ python -m http.server 8787       # 推之前先看一眼：http://127.0.0.1:8787
 
 发布第 2 步会挡住这些情况：必需文件缺失、`catalog.json` / `manifest.webmanifest` 不是合法 JSON、
 app 缺 `slug/name/url`、`url` 不是 https、`apps/<slug>/index.html` 不存在、首页缺该 app 的卡片
-（`data-slug` 检查）、`screenshot` 指向的文件不存在。
+（`data-slug` 检查）、本地静态资源没带 `?v=__BUILD_ID__`、`screenshot` 指向的文件不存在。
 
 ## 坑
 
@@ -32,6 +32,8 @@ app 缺 `slug/name/url`、`url` 不是 https、`apps/<slug>/index.html` 不存�
 - **缓存分四层，改 nginx 要同步改断言**：HTML/manifest/协议页 `no-cache`、`/build.json` `no-store`、
   `/sw.js` `no-cache`、带 `?v=` 的资源一年 `immutable`。`webhook/projects/www.sh` 第 5 步逐条断言，
   两边不一致会直接发布失败（这是故意的：静默降级比发布失败难查得多）。
+- **页面里所有本地静态资源都要带 `?v=__BUILD_ID__`**——包括 favicon、apple-touch-icon、卡片图标、截图。
+  流水线第 2 步会扫所有 html，漏一个就失败（不带版本号会吃 7 天缓存，发布后变成「新页面 + 旧图标」）。
 - **换版靠 `assets/pwa.js`**：注册 SW + 比对 `<meta name="build-id">` 与 `/build.json`，发布后自动刷新。
   新增页面要带上 `pwa.js` 和 `__BUILD_ID__`，否则那个页面永远不会自动换版。
 - **`sw.js` 的导航是「缓存优先 + 后台换新」，别改回网络优先**：那等于每次打开都多一个往返，
