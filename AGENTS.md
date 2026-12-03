@@ -29,8 +29,10 @@ app 缺 `slug/name/url`、`url` 不是 https、`apps/<slug>/index.html` 不存�
 - **`__BUILD_ID__` 是流水线占位符**：页面里 `${资源}?v=__BUILD_ID__` 和 `<meta name="build-id">` 由
   `webhook/projects/lib/inject-build-id.sh` 换成本次构建号（本地看到占位符是正常的，别手动改成真实值）。
   `sw.js` 首行 `const VERSION = "...";` 的写法也不能改——注入器按这一行 sed 缓存名。
-- **缓存分四层，改 nginx 要同步改断言**：HTML/manifest/协议页 `no-cache`、`/build.json` `no-store`、
-  `/sw.js` `no-cache`、带 `?v=` 的资源一年 `immutable`。`webhook/projects/www.sh` 第 5 步逐条断言，
+- **缓存分四层，改 nginx 要同步改断言**：HTML `max-age=0, stale-while-revalidate=86400`（秒开优先，
+  缓存里有就先画旧页、后台校验，新鲜度靠 build-id 探针兜底）、`/build.json` `no-store`、
+  `/sw.js` `no-cache`、带 `?v=` 的资源一年 `immutable`。
+  `webhook/projects/lib/common.sh` 的 `assert_static_delivery`（第 5 步调用）逐条断言，
   两边不一致会直接发布失败（这是故意的：静默降级比发布失败难查得多）。
 - **页面里所有本地静态资源都要带 `?v=__BUILD_ID__`**——包括 favicon、apple-touch-icon、卡片图标、截图。
   流水线第 2 步会扫所有 html，漏一个就失败（不带版本号会吃 7 天缓存，发布后变成「新页面 + 旧图标」）。
