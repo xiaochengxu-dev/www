@@ -22,6 +22,9 @@ body{
 }
 a{color:inherit;text-decoration:none}
 img{display:block;max-width:100%}
+/* 表单控件继承页面排版：<button> 默认回落到 Arial + line-height:normal，
+   不重置的话同一个 .btn 在 <a> / <button> 上字宽和字重会差一点点（实测同一串 GitHub：46.66px vs 45.39px） */
+button,input,select,textarea{font:inherit}
 code{font:13px/1.5 ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace}
 .wrap{width:min(1120px,100% - 48px);margin-inline:auto}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
@@ -55,11 +58,18 @@ h1{margin:0;font-size:clamp(34px,5.2vw,58px);line-height:1.1;letter-spacing:-.02
 .lede{max-width:660px;margin:20px 0 0;color:var(--muted);font-size:17px}
 .lede b{color:var(--text);font-weight:600}
 .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+/* 动作体系（四个动词，等级由语义定，不由页面定）：
+   安装 = primary，每屏最多一个；打开 / 详情 / 源码 = ghost；复制安装地址 = quiet（工具，不算动词）。
+   新标签外链（打开、源码）自动带 ↗，站内详情不带。 */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border-radius:12px;border:1px solid var(--line2);font-size:14px;font-weight:600;cursor:pointer;transition:.18s ease;background:transparent;color:var(--text)}
 .btn:hover{transform:translateY(-1px)}
+.btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.btn[target="_blank"]::after{content:"↗";opacity:.72;font-size:.95em}
 .btn.primary{background:linear-gradient(180deg,#5A94FF,#3D7AF0);border-color:transparent;color:#fff;box-shadow:0 10px 26px rgba(79,140,255,.28)}
-.btn.ghost{background:rgba(255,255,255,.02)}
-.btn.ghost:hover{background:rgba(255,255,255,.06);border-color:#3A4150}
+.btn.ghost{background:rgba(255,255,255,.06)}
+.btn.ghost:hover{background:rgba(255,255,255,.1);border-color:#3A4150}
+.btn.quiet{border-color:transparent;background:transparent;color:var(--muted)}
+.btn.quiet:hover{color:var(--text);background:rgba(255,255,255,.06);transform:none}
 .facts{display:flex;gap:34px;list-style:none;padding:0;margin:38px 0 0}
 .facts li{display:flex;flex-direction:column}
 .facts b{font-size:22px;letter-spacing:-.01em}
@@ -69,7 +79,7 @@ h1{margin:0;font-size:clamp(34px,5.2vw,58px);line-height:1.1;letter-spacing:-.02
 .section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:18px}
 .section-head h2,.how h2,.notice h2{margin:0;font-size:24px;letter-spacing:-.01em}
 .section-head p{margin:6px 0 0}
-.search input{width:min(320px,72vw);height:42px;padding:0 14px;border-radius:11px;border:1px solid var(--line2);background:var(--panel);color:var(--text);outline:none}
+.search input{width:min(320px,72vw);height:42px;padding:0 14px;border-radius:11px;border:1px solid var(--line2);background:var(--panel);color:var(--text);outline:none;font-size:14px}
 .search input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(79,140,255,.15)}
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 20px}
 .chip{height:34px;padding:0 14px;border-radius:999px;border:1px solid var(--line2);background:transparent;color:var(--muted);font-size:13px;cursor:pointer}
@@ -124,6 +134,8 @@ main{flex:1 0 auto}
 .kv dt{color:var(--faint)}
 .kv dd{margin:0;color:#C9CFDA;word-break:break-all}
 .detail-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
+/* 详情页 hero 里的动作排沿用原来的间距（hero 比卡片松一点） */
+.detail-hero .detail-actions{gap:12px;margin-top:18px}
 
 /* toast */
 .toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#1B1F28;border:1px solid #333B4A;color:#E8EAF0;padding:10px 16px;border-radius:10px;font-size:13px;transition:.22s ease;z-index:50;box-shadow:var(--shadow)}
@@ -195,8 +207,14 @@ html[data-theme="light"] body{
 html[data-theme="light"] .top{background:rgba(255,255,255,.82)}
 html[data-theme="light"] .card{background:linear-gradient(180deg,rgba(0,0,0,.018),rgba(0,0,0,.004))}
 html[data-theme="light"] .card:hover{border-color:#B9C4D6}
-html[data-theme="light"] .btn.ghost{background:rgba(0,0,0,.02)}
-html[data-theme="light"] .btn.ghost:hover{background:rgba(0,0,0,.05)}
+html[data-theme="light"] .btn.ghost{background:rgba(0,0,0,.05)}
+html[data-theme="light"] .btn.ghost:hover{background:rgba(0,0,0,.09);border-color:#C3CBDA}
+html[data-theme="light"] .btn.quiet:hover{background:rgba(0,0,0,.05)}
+/* 浅色下选中芯片原来是 #BBD3FF 压浅蓝底（对比度约 1.2:1，等于看不见） */
+html[data-theme="light"] .chip.is-on{background:rgba(47,111,228,.1);border-color:rgba(47,111,228,.45);color:#2F6FE4}
+/* 两处深色专用字色漏到浅色主题：kv 值 #C9CFDA、标签 #AEB7C6 在浅底上约 1.4:1 */
+html[data-theme="light"] .kv dd{color:#3A4351}
+html[data-theme="light"] .tags span{color:#4A5462}
 html[data-theme="light"] .notice{background:linear-gradient(100deg,rgba(47,111,228,.07),rgba(107,78,230,.05))}
 html[data-theme="light"] .steps li,html[data-theme="light"] .info-card{background:#fff}
 html[data-theme="light"] .app-icon-lg{background:#fff}

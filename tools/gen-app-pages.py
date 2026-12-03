@@ -73,10 +73,11 @@ HEADER = """<!doctype html>
       <p class="tagline">{tagline}</p>
       <h1>{name}</h1>
       <p class="lede">{desc}</p>
-      <div class="cta">
-        <button class="btn primary" id="xshell-install" data-link="{xlink}">在 XShell 中安装</button>
-        <button class="btn ghost" id="copy-install" data-url="{install}">复制安装地址</button>
-        <a class="btn ghost" href="{url}" target="_blank" rel="noopener">在浏览器打开</a>
+      <div class="detail-actions">
+        <button class="btn primary" id="xshell-install" data-link="{xlink}">安装</button>
+        <a class="btn ghost" href="{url}" target="_blank" rel="noopener">打开</a>
+        <a class="btn ghost" href="{repo}" target="_blank" rel="noopener">源码</a>
+        <button class="btn quiet" id="copy-install" data-url="{install}">复制安装地址</button>
       </div>
     </div>
   </div>
@@ -89,7 +90,7 @@ HEADER = """<!doctype html>
       {plugin_block}
       <h2>怎么装进 XShell</h2>
       <ol>
-        <li>点上面的「在 XShell 中安装」（还没装壳就先装 <a href="https://xshell.xiaochengxu.dev/">XShell</a>）。</li>
+        <li>点上面的「安装」（还没装壳就先装 <a href="https://xshell.xiaochengxu.dev/">XShell</a>）。</li>
         <li>浏览器会问一次「是否打开 XShell」，允许即可。</li>
         <li>在壳里确认来源、名称和权限，逐项批准。没反应就用「复制安装地址」手动粘贴。</li>
       </ol>
@@ -102,7 +103,6 @@ HEADER = """<!doctype html>
         <div><dt>需要壳版本</dt><dd>{minver}</dd></div>
         <div><dt>权限</dt><dd>{perms}</dd></div>
         <div><dt>数据</dt><dd>{data}</dd></div>
-        <div><dt>源码</dt><dd><a href="{repo}" rel="noopener">{repo}</a></dd></div>
         <div><dt>许可</dt><dd>MIT · <a href="../../licensing/">查看</a></dd></div>
       </dl>
     </aside>

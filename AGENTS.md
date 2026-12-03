@@ -18,6 +18,10 @@ app 缺 `slug/name/url`、`url` 不是 https、`apps/<slug>/index.html` 不存�
 
 ## 坑
 
+- **动作排只有四个动词**：卡片是 `安装 / 打开 / 详情`，详情页是 `安装 / 打开 / 源码 / 复制安装地址`
+  （最后一个是 `.btn.quiet` 工具位，不算动词）。`安装` 永远是 primary，其余一律 ghost；
+  新标签外链由 CSS 自动加 ↗。文案、顺序、层级都写在 `tools/gen-app-pages.py` 的模板里
+  （卡片在 `card_html()`，详情页在 `HEADER`），改完必须重跑生成器，别手改 `apps/*/index.html`。
 - **`catalog.json` 是唯一数据源**，详情页**和首页卡片**都是生成物（静态多页，为了被搜索引擎收录、也能被 XShell 直接打开）。
   改了 catalog 不重跑 `gen-app-pages.py`：详情页缺失、首页缺卡片——详情页会在发布第 2 步被挡住，
   首页缺卡片同样会被第 2 步的 `data-slug` 检查挡住，不会半上线，但会白推一次。

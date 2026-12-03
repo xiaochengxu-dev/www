@@ -44,10 +44,11 @@
       <p class="tagline">本地音乐播放器，桌面歌词与迷你播放器</p>
       <h1>音匣 XPlayer</h1>
       <p class="lede">本地音乐播放器，桌面歌词与迷你播放器</p>
-      <div class="cta">
-        <button class="btn primary" id="xshell-install" data-link="xshell://install?url=https%3A%2F%2Fmusic-player.xiaochengxu.dev%2Fmanifest.webmanifest">在 XShell 中安装</button>
-        <button class="btn ghost" id="copy-install" data-url="https://music-player.xiaochengxu.dev/manifest.webmanifest">复制安装地址</button>
-        <a class="btn ghost" href="https://music-player.xiaochengxu.dev/" target="_blank" rel="noopener">在浏览器打开</a>
+      <div class="detail-actions">
+        <button class="btn primary" id="xshell-install" data-link="xshell://install?url=https%3A%2F%2Fmusic-player.xiaochengxu.dev%2Fmanifest.webmanifest">安装</button>
+        <a class="btn ghost" href="https://music-player.xiaochengxu.dev/" target="_blank" rel="noopener">打开</a>
+        <a class="btn ghost" href="https://github.com/xiaochengxu-dev/music-player" target="_blank" rel="noopener">源码</a>
+        <button class="btn quiet" id="copy-install" data-url="https://music-player.xiaochengxu.dev/manifest.webmanifest">复制安装地址</button>
       </div>
     </div>
   </div>
@@ -60,7 +61,7 @@
       
       <h2>怎么装进 XShell</h2>
       <ol>
-        <li>点上面的「在 XShell 中安装」（还没装壳就先装 <a href="https://xshell.xiaochengxu.dev/">XShell</a>）。</li>
+        <li>点上面的「安装」（还没装壳就先装 <a href="https://xshell.xiaochengxu.dev/">XShell</a>）。</li>
         <li>浏览器会问一次「是否打开 XShell」，允许即可。</li>
         <li>在壳里确认来源、名称和权限，逐项批准。没反应就用「复制安装地址」手动粘贴。</li>
       </ol>
@@ -73,7 +74,6 @@
         <div><dt>需要壳版本</dt><dd>0.2</dd></div>
         <div><dt>权限</dt><dd>fs.dir.external、win.overlay、window.frameless、hotkey.global、notify、clipboard、net.fetch、net.download、svc.local</dd></div>
         <div><dt>数据</dt><dd>曲库与歌单存在本机；音乐文件不离开设备，在线音源只取播放地址。</dd></div>
-        <div><dt>源码</dt><dd><a href="https://github.com/xiaochengxu-dev/music-player" rel="noopener">https://github.com/xiaochengxu-dev/music-player</a></dd></div>
         <div><dt>许可</dt><dd>MIT · <a href="../../licensing/">查看</a></dd></div>
       </dl>
     </aside>
