@@ -67,6 +67,8 @@ h1{margin:0;font-size:clamp(34px,5.2vw,58px);line-height:1.1;letter-spacing:-.02
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .card{position:relative;display:flex;flex-direction:column;gap:14px;padding:22px;border:1px solid var(--line);border-radius:var(--radius);background:linear-gradient(180deg,rgba(255,255,255,.025),rgba(255,255,255,.008));transition:.2s ease;overflow:hidden}
 .card:hover{border-color:#38404F;transform:translateY(-2px);box-shadow:var(--shadow)}
+/* 卡片是 .card{display:flex}，UA 的 [hidden]{display:none} 盖不住它，筛选要靠这条 */
+.card[hidden]{display:none}
 .card-top{display:flex;align-items:center;gap:14px}
 .card-icon{width:56px;height:56px;border-radius:14px;border:1px solid var(--line2);background:#0E1015;object-fit:cover}
 .card h3{margin:0;font-size:18px}

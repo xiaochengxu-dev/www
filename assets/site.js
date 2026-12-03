@@ -1,18 +1,12 @@
 (function () {
   "use strict";
 
-  var state = { apps: [], cat: "all", q: "" };
   var inShell = !!(window.__XSHELL__ || window.XSHELL);
   if (inShell) document.body.classList.add("in-shell");
 
-  function esc(s) {
-    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
-      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
-    });
-  }
-
   function toast(msg) {
     var t = document.getElementById("toast");
+    if (!t) return;
     t.textContent = msg;
     t.classList.add("show");
     clearTimeout(toast._timer);
@@ -31,80 +25,80 @@
     });
   }
 
-  function chip(cat) {
-    var b = document.createElement("button");
-    b.className = "chip" + (state.cat === cat ? " is-on" : "");
-    b.dataset.cat = cat;
-    b.setAttribute("role", "tab");
-    b.setAttribute("aria-selected", state.cat === cat ? "true" : "false");
-    b.textContent = cat === "all" ? "全部" : cat;
-    b.addEventListener("click", function () {
-      state.cat = cat;
-      document.querySelectorAll("#chips .chip").forEach(function (x) {
-        x.classList.toggle("is-on", x.dataset.cat === cat);
-        x.setAttribute("aria-selected", x.dataset.cat === cat ? "true" : "false");
+  /* ---------------- 筛选 ----------------
+   * 卡片与分类芯片都是静态 HTML（tools/gen-app-pages.py 从 catalog.json 生成），
+   * 这里不再 fetch catalog.json、也不再拼 DOM：只按 data-cats / data-hay 显示隐藏。
+   * 好处：无 JS 也能看到全部应用，首屏少一次请求，也不会闪一下空网格。
+   */
+  var grid = document.getElementById("grid");
+  var chips = document.getElementById("chips");
+  var search = document.getElementById("q");
+  var empty = document.getElementById("empty");
+  var state = { cat: "all", q: "" };
+
+  function forEach(list, fn) {
+    Array.prototype.forEach.call(list, fn);
+  }
+
+  function apply() {
+    if (!grid) return;
+    var shown = 0;
+    forEach(grid.querySelectorAll(".card"), function (card) {
+      var cats = (card.dataset.cats || "").split(" ").filter(Boolean);
+      var okCat = state.cat === "all" || cats.indexOf(state.cat) !== -1;
+      var okQ = !state.q || (card.dataset.hay || "").indexOf(state.q) !== -1;
+      var visible = okCat && okQ;
+      card.hidden = !visible;
+      if (visible) shown += 1;
+    });
+    if (empty) empty.hidden = shown !== 0;
+  }
+
+  if (chips) {
+    chips.addEventListener("click", function (event) {
+      var btn = event.target && event.target.closest ? event.target.closest(".chip") : null;
+      if (!btn) return;
+      state.cat = btn.dataset.cat || "all";
+      forEach(chips.querySelectorAll(".chip"), function (x) {
+        var on = x === btn;
+        x.classList.toggle("is-on", on);
+        x.setAttribute("aria-selected", on ? "true" : "false");
       });
-      render();
+      apply();
     });
-    return b;
   }
 
-  function visible(app) {
-    if (state.cat !== "all" && (app.categories || []).indexOf(state.cat) === -1) return false;
-    if (!state.q) return true;
-    var hay = [app.name, app.tagline, app.description, (app.categories || []).join(" "), (app.tags || []).join(" ")]
-      .join(" ").toLowerCase();
-    return hay.indexOf(state.q.toLowerCase()) !== -1;
-  }
-
-  function card(app) {
-    var el = document.createElement("article");
-    el.className = "card";
-    el.innerHTML =
-      '<div class="card-top">' +
-        '<img class="card-icon" src="' + esc(app.icon) + '" alt="" width="56" height="56" loading="lazy">' +
-        '<div><h3>' + esc(app.name) + '</h3><p class="tag">' + esc(app.tagline) + '</p></div>' +
-      '</div>' +
-      '<p class="desc">' + esc(app.description) + '</p>' +
-      '<div class="tags">' + (app.categories || []).map(function (c) { return "<span>" + esc(c) + "</span>"; }).join("") + '</div>' +
-      '<div class="card-actions">' +
-        '<button class="btn primary" data-install="' + esc(app.url) + '">安装</button>' +
-        '<a class="btn ghost" href="' + esc(app.url) + '" target="_blank" rel="noopener">打开</a>' +
-        '<a class="btn ghost" href="./apps/' + esc(app.slug) + '/">详情</a>' +
-      '</div>';
-    el.querySelector("[data-install]").addEventListener("click", function () {
-      copy(app.url).then(function () {
-        toast(inShell ? "已复制安装地址，在壳面板「安装应用」里粘贴" : "已复制安装地址");
-      }).catch(function () { toast("复制失败，请手动选择：" + app.url); });
+  if (search) {
+    search.addEventListener("input", function (event) {
+      state.q = event.target.value.trim().toLowerCase();
+      apply();
     });
-    el.querySelector("a[target]").addEventListener("click", function (e) {
-      if (inShell) { e.preventDefault(); toast("在壳里请用面板打开应用（跨域链接会被导航守卫拦截）"); }
+  }
+
+  /* 安装 / 打开：卡片是静态的，事件用委托，避免给每张卡单独绑 */
+  if (grid) {
+    grid.addEventListener("click", function (event) {
+      var target = event.target;
+      if (!target || !target.closest) return;
+
+      var install = target.closest("[data-install]");
+      if (install) {
+        var url = install.dataset.install;
+        copy(url).then(function () {
+          toast(inShell ? "已复制安装地址，在壳面板「安装应用」里粘贴" : "已复制安装地址");
+        }).catch(function () { toast("复制失败，请手动选择：" + url); });
+        return;
+      }
+
+      var link = target.closest('a[target="_blank"]');
+      if (link && inShell) {
+        event.preventDefault();
+        toast("在壳里请用面板打开应用（跨域链接会被导航守卫拦截）");
+      }
     });
-    return el;
   }
 
-  function render() {
-    var grid = document.getElementById("grid");
-    var list = state.apps.filter(visible);
-    grid.textContent = "";
-    list.forEach(function (app) { grid.appendChild(card(app)); });
-    document.getElementById("empty").hidden = list.length !== 0;
-  }
-
-  function boot(data) {
-    state.apps = data.apps || [];
-    var cats = [];
-    state.apps.forEach(function (a) {
-      (a.categories || []).forEach(function (c) { if (cats.indexOf(c) === -1) cats.push(c); });
-    });
-    var chips = document.getElementById("chips");
-    chips.textContent = "";
-    chips.appendChild(chip("all"));
-    cats.forEach(function (c) { chips.appendChild(chip(c)); });
-    render();
-  }
-
-  // theme
+  /* ---------------- 主题 ---------------- */
   var themeBtn = document.getElementById("theme-toggle");
   function currentTheme() {
     return document.documentElement.dataset.theme || "dark";
@@ -121,16 +115,5 @@
     });
   }
 
-  document.getElementById("q").addEventListener("input", function (e) {
-    state.q = e.target.value.trim();
-    render();
-  });
-
-  fetch("./catalog.json", { cache: "no-cache" })
-    .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
-    .then(boot)
-    .catch(function (e) {
-      document.getElementById("grid").innerHTML =
-        '<p class="empty">目录加载失败：' + esc(e.message) + '。请确认 catalog.json 可访问。</p>';
-    });
+  apply();
 })();

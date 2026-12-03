@@ -78,11 +78,77 @@
       </label>
     </div>
 
+    <!-- 分类芯片与应用卡片由 tools/gen-app-pages.py 从 catalog.json 生成本段内容；
+         两个标记之间会被整段替换，手写的卡片会在下次生成时被覆盖。 -->
     <div class="chips" id="chips" role="tablist" aria-label="分类">
+      <!-- gen:chips:start -->
       <button class="chip is-on" data-cat="all" role="tab" aria-selected="true">全部</button>
+      <button class="chip" data-cat="写作" role="tab" aria-selected="false">写作</button>
+      <button class="chip" data-cat="本地" role="tab" aria-selected="false">本地</button>
+      <button class="chip" data-cat="音乐" role="tab" aria-selected="false">音乐</button>
+      <button class="chip" data-cat="文件" role="tab" aria-selected="false">文件</button>
+      <button class="chip" data-cat="工具" role="tab" aria-selected="false">工具</button>
+      <button class="chip" data-cat="设计" role="tab" aria-selected="false">设计</button>
+      <button class="chip" data-cat="开发" role="tab" aria-selected="false">开发</button>
+      <!-- gen:chips:end -->
     </div>
 
-    <div id="grid" class="grid" aria-live="polite"></div>
+    <div id="grid" class="grid" aria-live="polite">
+      <!-- gen:apps:start -->
+      <article class="card" data-slug="markdown-editor" data-cats="写作 本地" data-hay="墨匣 xnote 本地优先的 markdown 编辑器 不需要登录的本地 markdown 编辑器：即时渲染、文档库、离线可写。装进 xshell 后可直接读写本机目录，没装壳时退回浏览器存储。 写作 本地 markdown 离线 本地优先">
+        <div class="card-top">
+          <img class="card-icon" src="./assets/icons/markdown-editor.png" alt="" width="56" height="56" loading="lazy">
+          <div><h3>墨匣 XNote</h3><p class="tag">本地优先的 Markdown 编辑器</p></div>
+        </div>
+        <p class="desc">不需要登录的本地 Markdown 编辑器：即时渲染、文档库、离线可写。装进 XShell 后可直接读写本机目录，没装壳时退回浏览器存储。</p>
+        <div class="tags"><span>Markdown</span><span>离线</span><span>本地优先</span></div>
+        <div class="card-actions">
+          <button class="btn primary" type="button" data-install="https://markdown-editor.xiaochengxu.dev/">安装</button>
+          <a class="btn ghost" href="https://markdown-editor.xiaochengxu.dev/" target="_blank" rel="noopener">打开</a>
+          <a class="btn ghost" href="./apps/markdown-editor/">详情</a>
+        </div>
+      </article>
+      <article class="card" data-slug="music-player" data-cats="音乐 本地" data-hay="音匣 xplayer 本地音乐播放器，桌面歌词与迷你播放器 直读音乐文件夹，离线也能听；桌面歌词、迷你播放器、全局快捷键随叫随到。在线音源通过壳的网络出口或本机插件服务获取。 音乐 本地 音乐 歌词 桌面歌词">
+        <div class="card-top">
+          <img class="card-icon" src="./assets/icons/music-player.png" alt="" width="56" height="56" loading="lazy">
+          <div><h3>音匣 XPlayer</h3><p class="tag">本地音乐播放器，桌面歌词与迷你播放器</p></div>
+        </div>
+        <p class="desc">直读音乐文件夹，离线也能听；桌面歌词、迷你播放器、全局快捷键随叫随到。在线音源通过壳的网络出口或本机插件服务获取。</p>
+        <div class="tags"><span>音乐</span><span>歌词</span><span>桌面歌词</span></div>
+        <div class="card-actions">
+          <button class="btn primary" type="button" data-install="https://music-player.xiaochengxu.dev/">安装</button>
+          <a class="btn ghost" href="https://music-player.xiaochengxu.dev/" target="_blank" rel="noopener">打开</a>
+          <a class="btn ghost" href="./apps/music-player/">详情</a>
+        </div>
+      </article>
+      <article class="card" data-slug="netdisk" data-cats="文件 工具" data-hay="云匣 xdrive 像资源管理器一样的网盘 浏览、上传、预览、打包下载；支持本地磁盘、seaweedfs、腾讯云 cos。分享页只读、可加密、可撤销。 文件 工具 网盘 cos 分享">
+        <div class="card-top">
+          <img class="card-icon" src="./assets/icons/netdisk.png" alt="" width="56" height="56" loading="lazy">
+          <div><h3>云匣 XDrive</h3><p class="tag">像资源管理器一样的网盘</p></div>
+        </div>
+        <p class="desc">浏览、上传、预览、打包下载；支持本地磁盘、SeaweedFS、腾讯云 COS。分享页只读、可加密、可撤销。</p>
+        <div class="tags"><span>网盘</span><span>COS</span><span>分享</span></div>
+        <div class="card-actions">
+          <button class="btn primary" type="button" data-install="https://netdisk.xiaochengxu.dev/">安装</button>
+          <a class="btn ghost" href="https://netdisk.xiaochengxu.dev/" target="_blank" rel="noopener">打开</a>
+          <a class="btn ghost" href="./apps/netdisk/">详情</a>
+        </div>
+      </article>
+      <article class="card" data-slug="ui" data-cats="设计 开发" data-hay="xui 设计系统 零依赖、零构建的高密度界面系统 明暗双主题、多套皮肤、三档密度与动效，覆盖桌面 ide / nle / im / 网盘等样板。展厅本身就是它的最佳示例。 设计 开发 设计系统 组件 主题">
+        <div class="card-top">
+          <img class="card-icon" src="./assets/icons/ui.png" alt="" width="56" height="56" loading="lazy">
+          <div><h3>XUI 设计系统</h3><p class="tag">零依赖、零构建的高密度界面系统</p></div>
+        </div>
+        <p class="desc">明暗双主题、多套皮肤、三档密度与动效，覆盖桌面 IDE / NLE / IM / 网盘等样板。展厅本身就是它的最佳示例。</p>
+        <div class="tags"><span>设计系统</span><span>组件</span><span>主题</span></div>
+        <div class="card-actions">
+          <button class="btn primary" type="button" data-install="https://ui.xiaochengxu.dev/">安装</button>
+          <a class="btn ghost" href="https://ui.xiaochengxu.dev/" target="_blank" rel="noopener">打开</a>
+          <a class="btn ghost" href="./apps/ui/">详情</a>
+        </div>
+      </article>
+      <!-- gen:apps:end -->
+    </div>
     <p id="empty" class="empty" hidden>没有匹配的应用。</p>
   </section>
 

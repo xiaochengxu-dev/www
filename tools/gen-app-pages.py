@@ -11,6 +11,11 @@ ROOT = Path(__file__).resolve().parent.parent
 CATALOG = json.loads((ROOT / "catalog.json").read_text(encoding="utf-8"))
 BASE = "https://www.xiaochengxu.dev"
 
+HOME = ROOT / "index.html"
+# 首页里这两段由本脚本生成：标记之间整段替换，手写的卡片会在下次生成时被覆盖
+CHIPS_MARK = ("<!-- gen:chips:start -->", "<!-- gen:chips:end -->")
+APPS_MARK = ("<!-- gen:apps:start -->", "<!-- gen:apps:end -->")
+
 HEADER = """<!doctype html>
 <html lang="zh-CN">
 <head>
@@ -110,6 +115,77 @@ HEADER = """<!doctype html>
 """
 
 
+def esc(value) -> str:
+    return html.escape(str(value if value is not None else ""), quote=True)
+
+
+def haystack(app) -> str:
+    """筛选用的可搜索文本：名称 + 一句话 + 描述 + 分类 + 标签，全部小写。"""
+    parts = [
+        app.get("name"),
+        app.get("tagline"),
+        app.get("description"),
+        " ".join(app.get("categories") or []),
+        " ".join(app.get("tags") or []),
+    ]
+    return " ".join(str(p or "") for p in parts).lower()
+
+
+def card_html(app) -> str:
+    cats = app.get("categories") or []
+    tags = "".join(f"<span>{esc(t)}</span>" for t in (app.get("tags") or cats))
+    icon = esc(app["icon"].lstrip("./"))
+    return f"""      <article class="card" data-slug="{esc(app['slug'])}" data-cats="{esc(' '.join(cats))}" data-hay="{esc(haystack(app))}">
+        <div class="card-top">
+          <img class="card-icon" src="./{icon}" alt="" width="56" height="56" loading="lazy">
+          <div><h3>{esc(app['name'])}</h3><p class="tag">{esc(app['tagline'])}</p></div>
+        </div>
+        <p class="desc">{esc(app['description'])}</p>
+        <div class="tags">{tags}</div>
+        <div class="card-actions">
+          <button class="btn primary" type="button" data-install="{esc(app['url'])}">安装</button>
+          <a class="btn ghost" href="{esc(app['url'])}" target="_blank" rel="noopener">打开</a>
+          <a class="btn ghost" href="./apps/{esc(app['slug'])}/">详情</a>
+        </div>
+      </article>"""
+
+
+def replace_block(text: str, mark, body: str) -> str:
+    start, end = mark
+    i = text.find(start)
+    j = text.find(end)
+    if i < 0 or j < 0 or j < i:
+        raise SystemExit(f"index.html 里找不到生成标记 {start} / {end}（别把标记删了）")
+    return text[: i + len(start)] + "\n" + body + "\n      " + text[j:]
+
+
+def render_home() -> None:
+    """把首页的分类芯片与应用卡片写进 index.html。
+
+    以前首页是 JS fetch catalog.json 再画卡片：无 JS 就是空壳、首屏多一个 RTT、
+    还会闪一下空网格。现在卡片是静态 HTML，assets/site.js 只负责按
+    data-cats / data-hay 显示隐藏。
+    """
+    apps = CATALOG["apps"]
+    cats = []
+    for app in apps:
+        for c in app.get("categories") or []:
+            if c not in cats:
+                cats.append(c)
+
+    chips = ['      <button class="chip is-on" data-cat="all" role="tab" aria-selected="true">全部</button>']
+    chips += [
+        f'      <button class="chip" data-cat="{esc(c)}" role="tab" aria-selected="false">{esc(c)}</button>'
+        for c in cats
+    ]
+
+    text = HOME.read_text(encoding="utf-8")
+    text = replace_block(text, CHIPS_MARK, "\n".join(chips))
+    text = replace_block(text, APPS_MARK, "\n".join(card_html(a) for a in apps))
+    HOME.write_text(text, encoding="utf-8")
+    print(f"wrote {HOME}（{len(apps)} 张卡片，{len(cats)} 个分类）")
+
+
 def main():
     for app in CATALOG["apps"]:
         slug = app["slug"]
@@ -144,6 +220,8 @@ def main():
         )
         out.write_text(html_text, encoding="utf-8")
         print("wrote", out)
+
+    render_home()
 
 
 if __name__ == "__main__":

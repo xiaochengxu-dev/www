@@ -5,10 +5,12 @@ XShell 的应用入口：静态门户 + 应用目录。零构建、零依赖，`
 ## 目录
 
 ```
-index.html            门户 + 应用网格 + 详情弹窗
-catalog.json          应用目录（门户渲染 / 未来壳内商店共用）
+index.html            门户（应用网格 + 分类芯片由 tools/gen-app-pages.py 生成）
+sw.js                 Service Worker（缓存名/版本由发布流水线注入）
+assets/pwa.js         SW 注册 + build-id 探针（发布后自动换版）
+catalog.json          应用目录（门户渲染源 / 未来壳内商店共用）
 manifest.webmanifest  www 自身可装进 XShell
-assets/               css / js / icons / og
+assets/               css / js / icons / og / shots
 404.html
 robots.txt / sitemap.xml
 ```
