@@ -32,6 +32,9 @@ app 缺 `slug/name/url`、`url` 不是 https、`apps/<slug>/index.html` 不存�
 - **`__BUILD_ID__` 是流水线占位符**：页面里 `${资源}?v=__BUILD_ID__` 和 `<meta name="build-id">` 由
   `webhook/projects/lib/inject-build-id.sh` 换成本次构建号（本地看到占位符是正常的，别手动改成真实值）。
   `sw.js` 首行 `const VERSION = "...";` 的写法也不能改——注入器按这一行 sed 缓存名。
+- **manifest 的图标也会被注入 `?v=`**（注入器直接改 JSON，仓库里看不到占位符）：不这样做的话，
+  改图标后**已装到桌面**的图标会按旧 URL 缓存最多 7 天，线上看起来像「有的人更新了、有的人没有」。
+  所以别把 `manifest.webmanifest` 的 `icons[].src` 写成固定值再手工改——交给注入器。
 - **缓存分四层，改 nginx 要同步改断言**：HTML `max-age=0, stale-while-revalidate=86400`（秒开优先，
   缓存里有就先画旧页、后台校验，新鲜度靠 build-id 探针兜底）、`/build.json` `no-store`、
   `/sw.js` `no-cache`、带 `?v=` 的资源一年 `immutable`。
