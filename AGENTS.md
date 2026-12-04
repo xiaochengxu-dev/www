@@ -70,3 +70,8 @@ app 缺 `slug/name/url`、`url` 不是 https、`apps/<slug>/index.html` 不存�
   `www` / `plugins` / `xshell-web` 必须同一次一起改，根仓 `node tools/webapp-audit.mjs` 的 WEB-05 会比
   暗/明两套 token、`.wrap`、`.hero` 间距、页脚粘底、导航/页脚文案（GitHub 是纯图标链接，用
   `aria-label` 参与比对）；抓不到 token 直接判红，不会当成一致。窄屏顶栏（≤420px 折成两行）也是三站同一段。
+- **图标都是拷贝，没有生成器**：`assets/icons/<slug>.png` 是各应用仓 512 的**同一字节**
+  （云匣取 `netdisk/web/icons/icon-512.png`），改应用图标要回那个仓改源、重跑它的生成器、再把 512 拷过来；
+  三站共用的小程标 `assets/icons/www-{192,512,maskable-512}.png` / `apple-touch-icon.png` / `favicon.ico`
+  与 `plugins/assets/icon.png`、`xshell-web/assets/icon.png` 也是同一字节，换标要三站同一次改。
+  跨仓清单见根仓 `AGENTS.md` §3。
