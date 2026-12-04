@@ -78,4 +78,5 @@ app 缺 `slug/name/url`、`url` 不是 https、`apps/<slug>/index.html` 不存�
   `apple-touch-icon` / `favicon.ico`，再拷成 `plugins/assets/icon.png`、`xshell-web/assets/icon.png`
   （三份同一字节）。**别手改这些 PNG/SVG**：这枚标以前是手工栅格、没有源，品牌色从 `#F07A3E`
   改到 `#FF7A45` 时被漏掉过一次，`favicon.ico` 的小尺寸帧里还留着第三种橙 `#FC8041`。
-  改几何就改脚本，重跑，再把 192 拷到那两个仓。
+  改几何就改脚本，重跑，再把 192 拷到那两个仓。**口径与居中阈值见 `.github/docs/icon-spec.md`**，
+  改完在根仓跑 `node tools/icon-check.mjs`。
