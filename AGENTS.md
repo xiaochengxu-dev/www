@@ -71,7 +71,11 @@ app 缺 `slug/name/url`、`url` 不是 https、`apps/<slug>/index.html` 不存�
   暗/明两套 token、`.wrap`、`.hero` 间距、页脚粘底、导航/页脚文案（GitHub 是纯图标链接，用
   `aria-label` 参与比对）；抓不到 token 直接判红，不会当成一致。窄屏顶栏（≤420px 折成两行）也是三站同一段。
 - **图标都是拷贝，没有生成器**：`assets/icons/<slug>.png` 是各应用仓 512 的**同一字节**
-  （云匣取 `netdisk/web/icons/icon-512.png`），改应用图标要回那个仓改源、重跑它的生成器、再把 512 拷过来；
-  三站共用的小程标 `assets/icons/www-{192,512,maskable-512}.png` / `apple-touch-icon.png` / `favicon.ico`
-  与 `plugins/assets/icon.png`、`xshell-web/assets/icon.png` 也是同一字节，换标要三站同一次改。
+  （云匣取 `netdisk/web/icons/icon-512.png`），改应用图标要回那个仓改源、重跑它的生成器、再把 512 拷过来。
   跨仓清单见根仓 `AGENTS.md` §3。
+- **小程标（三站共用）只有一份源**：`tools/gen-brand-mark.py` —— 32 网格 / 圆角 7 / 底 `#FF7A45` /
+  墨 `#14161A`，一次出 `assets/icons/brand-mark.svg` + `www-192` / `www-512` / `www-maskable-512` /
+  `apple-touch-icon` / `favicon.ico`，再拷成 `plugins/assets/icon.png`、`xshell-web/assets/icon.png`
+  （三份同一字节）。**别手改这些 PNG/SVG**：这枚标以前是手工栅格、没有源，品牌色从 `#F07A3E`
+  改到 `#FF7A45` 时被漏掉过一次，`favicon.ico` 的小尺寸帧里还留着第三种橙 `#FC8041`。
+  改几何就改脚本，重跑，再把 192 拷到那两个仓。
